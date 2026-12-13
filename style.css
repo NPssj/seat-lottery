@@ -36,8 +36,8 @@ body{
 /* スマホ */
 @media (max-width: 768px) {
   body {
-    background-image: url("backgroundhone.png");
-    background-position: center top;
+    background-image: url("backgroundphone.png");
+    background-size: 100% auto;
   }
 }
 
