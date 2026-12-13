@@ -8,7 +8,7 @@ window.onerror = function(msg){
    設定値・共通変数
 ========================= */
 
-const ADMIN_PASSWORD = "inabe2026";
+const ADMIN_PASSWORD = "";
 
 let assignments = {};
 let memberList = [];
