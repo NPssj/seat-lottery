@@ -36,6 +36,14 @@ body{
 
 }
 
+/* スマホ */
+@media (max-width: 768px) {
+  body {
+    background-image: url("backgroundhone.png");
+    background-attachment: scroll;
+  }
+}
+
 /* =========================
    タイトルロゴ
 ========================= */
