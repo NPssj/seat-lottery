@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>忘年会座席くじ</title>
+
+<link rel="stylesheet"href="style.css">
+
+
+
+
+</head>
+
+<body>
+
+<body>
+
+<img
+    id="titleLogo"
+    src="title.png"
+    alt="座席くじ">
+
+<img
+    id="brushLine"
+    src="brush.png"
+    alt="">
+
+<div id="subTitle">
+
+    お名前を検索して、くじを引いてください
+
+</div>
+
+<!-- =====================================
+     管理画面（参加者登録・席作成）
+===================================== -->
+
+<div id="adminPanel" class="card">
+
+    <h2>管理者設定</h2>
+
+    <!-- 参加者一覧 -->
+    <p>参加者名（1行1人）</p>
+
+    <textarea id="members" rows="10">
+田中
+鈴木
+佐藤
+山田
+高橋
+中村
+伊藤
+渡辺
+    </textarea>
+
+    <!-- 席数入力 -->
+    <p>席数</p>
+
+    <input
+        type="number"
+        id="seatCount"
+        value="20"
+        style="width:100%;padding:10px;">
+
+    <!-- 席シャッフル実行 -->
+    <button onclick="createSeats()">
+        席をシャッフルする
+    </button>
+
+    <!-- メッセージ表示 -->
+    <p id="status"></p>
+
+    <!-- 管理画面を閉じる -->
+    <button onclick="hideAdmin()">
+        管理画面を閉じる
+    </button>
+
+</div>
+
+
+<!-- =====================================
+     参加者画面（検索画面）
+===================================== -->
+
+<div id="selectCard" class="card">
+
+    <!-- 名前検索 -->
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="お名前を入力してください"
+        onkeyup="filterMembers()">
+
+    <!-- 検索結果一覧 -->
+    <div id="memberList"></div>
+
+
+</div>
+
+
+<!-- =====================================
+     管理画面を開くボタン（右下）
+===================================== -->
+
+<button
+    id="adminButton"
+    onclick="showAdmin()">
+    ✿
+</button>
+
+
+<!-- =====================================
+     抽選確認画面
+===================================== -->
+
+<div class="card result" id="confirmCard">
+
+    <!-- アイコン -->
+
+    <!-- 選択した名前 -->
+
+    <h2 id="confirmName"></h2>
+
+    <!-- 説明 -->
+    <p>こちらのお名前でよろしいですか？</p>
+
+    <!-- 抽選開始 -->
+    <button onclick="drawSeat()">
+        抽選する！
+    </button>
+
+    <!-- 検索画面へ戻る -->
+    <button
+        onclick="closeConfirm()"
+        style="background:#888;">
+
+        戻る
+
+    </button>
+
+</div>
+
+
+<!-- =====================================
+     抽選結果画面
+===================================== -->
+
+<div class="card result" id="resultCard">
+
+    <!-- 選択された名前 -->
+    <h2 id="userName"></h2>
+
+    <!-- 抽選演出 -->
+    <div id="animation" class="rolling">
+        ？
+    </div>
+
+    <!-- 結果表示 -->
+    <div
+        id="seatResult"
+        style="display:none;">
+
+        <p>あなたのお席は</p>
+
+        <!-- 席番号 -->
+        <div id="seatNumber"
+             class="seat">
+        </div>
+
+        <p>番です！🎊</p>
+
+        <!-- 次の参加者 -->
+        <button onclick="nextPerson()">
+            次の人へ
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="app.js"></script>
+
+
+</body>
+</html>

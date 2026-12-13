@@ -1,0 +1,576 @@
+
+
+/* =========================
+   背景画像
+========================= */
+
+/* =========================
+   背景画像
+========================= */
+
+body{
+
+    /* ブラウザ標準余白を削除 */
+    margin:0;
+
+    /* 内側余白なし */
+    padding:0;
+
+    /* 和風背景画像 */
+    background-image:url("background2.png");
+
+    /* 画面いっぱいに表示 */
+    background-size:cover;
+
+    /* 背景画像を中央配置 */
+    background-position:center center;
+
+    /* 背景を固定（スクロールしても動かない） */
+    background-attachment:fixed;
+
+    /* 画面高さに固定 */
+    height:100vh;
+
+    /* スクロール禁止 */
+    overflow:hidden;
+
+}
+
+/* =========================
+   タイトルロゴ
+========================= */
+
+#titleLogo{
+
+    position:fixed;
+
+    top:8%;
+
+    left:47%;
+
+    transform:translateX(-50%);
+
+    width:1100px;
+
+    z-index:1000;
+
+    pointer-events:none;
+
+    filter:
+        drop-shadow(0 0 15px gold);
+
+}
+
+/* =========================
+   金筆ライン
+========================= */
+
+#brushLine{
+
+    position:fixed;
+
+    top:31%;
+
+    left:50%;
+
+    width:650px;
+
+    transform:
+        translateX(-50%)
+        scaleX(2.9);
+        
+
+    z-index:999;
+
+    pointer-events:none;
+
+}
+
+
+/* =========================
+   タイトル用フォント
+   （現在未使用）
+========================= */
+
+h1{
+
+    font-family:
+      "Yu Mincho",
+      "Hiragino Mincho ProN",
+      serif;
+
+    color:#f8d36f;
+
+    font-weight:900;
+
+    text-shadow:
+        0 2px 0 #8b5a00,
+        0 4px 12px rgba(0,0,0,.35);
+
+}
+
+/* =========================
+   説明文
+========================= */
+
+#subTitle{
+
+    position:fixed;
+
+    top:45%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    text-align:center;
+
+    font-size:44px;
+
+    font-weight:bold;
+
+    line-height:1.6;
+
+    font-family:
+      "Yu Mincho",
+      "Hiragino Mincho ProN",
+      serif;
+
+    color:#fff8dc;
+
+   text-shadow:
+    0 0 8px rgba(0,0,0,.8),
+    0 0 15px rgba(0,0,0,.5);
+
+    z-index:1000;
+
+}
+
+
+/* =========================
+   共通カード
+========================= */
+
+.card{
+
+    backdrop-filter:none;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+      0 3px 10px rgba(0,0,0,.1);
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+
+/* =========================
+   参加者検索画面
+========================= */
+
+#selectCard{
+
+    /* 画面中央配置 */
+    position:fixed;
+
+    top:55%;
+
+    left:50%;
+
+    transform:
+      translate(-50%);
+
+    width:700px;
+
+    /* 背景を透過 */
+    background:none;
+
+    box-shadow:none;
+
+    border:none;
+
+}
+
+
+/* =========================
+   共通ボタン
+========================= */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    background:
+      linear-gradient(
+        180deg,
+        #f1d17c,
+        #c79613
+      );
+
+    color:#7a0000;
+
+}
+
+
+/* =========================
+   検索候補ボタン
+========================= */
+
+.member-btn{
+
+    height:70px;
+
+    margin-top:0;
+
+    border-radius:16px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    background:
+      linear-gradient(
+        180deg,
+        #f1d17c,
+        #c79613
+      );
+
+    color:#7a0000;
+
+    transition:.2s;
+
+}
+
+
+/* =========================
+   非表示用
+   確認画面・結果画面
+========================= */
+
+.result{
+
+    display:none;
+
+    text-align:center;
+
+}
+
+
+/* =========================
+   結果の席番号表示
+========================= */
+
+.seat{
+
+    font-size:260px;
+
+    color:#ffd700;
+
+    text-shadow:
+      0 0 20px #000,
+      0 0 40px #000;
+　
+
+}
+
+
+/* =========================
+   抽選アニメーション数字
+========================= */
+
+.rolling{
+
+    font-size:60px;
+
+    margin:20px;
+
+}
+
+
+/* =========================
+   検索欄
+========================= */
+
+#searchBox{
+
+    width:100%;
+
+    background:#fffdf5;
+
+    border:7px solid #d4af37;
+
+    border-radius:20px;
+
+    height:60px;
+
+    font-size:24px;
+
+    text-align:center;
+
+}
+
+
+/* =========================
+   候補一覧
+========================= */
+
+#memberList{
+
+    display:grid;
+
+    grid-template-columns:
+      repeat(2,1fr);
+
+    gap:10px;
+
+}
+
+
+/* =========================
+   抽選確認画面
+========================= */
+
+#confirmCard{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =========================
+   右下の管理ボタン
+========================= */
+
+#adminButton{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    width:50px !important;
+
+    height:50px;
+
+    padding:0;
+
+    margin:0;
+
+    border-radius:50%;
+
+    background:#d4af37;
+
+    color:white;
+
+    z-index:9999;
+
+}
+
+
+/* =========================
+   管理画面ポップアップ
+========================= */
+
+#adminPanel{
+
+    position:fixed;
+
+    top:50%;
+
+    left:50%;
+
+    transform:
+      translate(-50%,-50%);
+
+    width:800px;
+
+    background:white;
+
+    z-index:10000;
+
+    max-height:80vh;
+
+    overflow-y:auto;
+
+}
+
+
+/* =========================
+   管理画面の参加者欄
+========================= */
+
+#adminPanel textarea{
+
+    width:100%;
+
+    border-radius:10px;
+
+    padding:10px;
+
+}
+
+
+/* =========================
+   管理画面のボタン
+========================= */
+
+#adminPanel button{
+
+    width:100%;
+
+    min-height:55px;
+
+    margin-top:15px;
+
+}
+
+
+/* =========================
+   管理画面の入力欄
+========================= */
+
+#adminPanel input{
+
+    width:100%;
+
+    border-radius:10px;
+
+    padding:10px;
+
+}
+
+
+/* =========================
+   背景暗転用
+   （将来使うかも）
+========================= */
+
+#overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+      rgba(0,0,0,.5);
+
+}
+
+
+/* =========================
+   抽選確認画面
+   抽選結果画面
+========================= */
+
+#confirmCard{
+
+    position:fixed;
+
+    top:55%;
+
+    left:50%;
+
+    transform:
+      translate(-50%,-50%);
+
+    width:1400px;
+
+    background:none;
+
+    box-shadow:none;
+
+}
+
+#confirmCard h2{
+
+    margin:0;
+
+    font-size:200px;
+
+    font-weight:900;
+
+    color:#ffffff;
+
+    text-shadow:
+      0 0 10px #000,
+      0 0 20px #000;
+
+}
+
+#confirmCard p{
+
+    margin:15px 0;
+
+    font-size:65px;
+
+    color:#ffffff;
+
+    text-shadow:
+      0 0 10px #000;
+
+}
+
+#confirmCard button{
+
+    width:350px;
+
+    height:90px;
+
+    margin-top:10px;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+}
+
+
+#resultCard{
+
+    position:fixed;
+
+    top:50%;
+
+    left:50%;
+
+    transform:
+      translate(-50%,-50%);
+
+    width:100%;
+
+    max-width:none;
+
+    background:none;
+
+    box-shadow:none;
+
+}
+
+
+
+
+
