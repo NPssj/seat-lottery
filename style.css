@@ -1,8 +1,5 @@
 
 
-/* =========================
-   背景画像
-========================= */
 
 /* =========================
    背景画像
@@ -39,8 +36,17 @@ body{
 /* スマホ */
 @media (max-width: 768px) {
   body {
-    background-image: url("backgroundhone.png");
-    background-attachment: scroll;
+    background-image: url("backgroundphone.png");
+  }
+
+  body::before{
+    content:"SP";
+    position:fixed;
+    top:10px;
+    left:10px;
+    color:white;
+    font-size:30px;
+    z-index:9999;
   }
 }
 

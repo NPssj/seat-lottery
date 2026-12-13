@@ -1,8 +1,3 @@
-window.onerror = function(msg){
-
-    alert(msg);
-
-};
 
 /* =========================
    設定値・共通変数
