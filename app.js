@@ -213,6 +213,16 @@ fetch(
             `${name}さんは抽選済みです\n${data.seat}番席`
         );
 
+        document.getElementById(
+            "confirmCard"
+        ).style.display = "flex";
+
+        document.getElementById(
+            "resultCard"
+        ).style.display = "none";
+
+        result = false;
+
         return;
     }
 
@@ -230,6 +240,13 @@ fetch(
 　　/* ルーレット演出 */
     const timer =
         setInterval(()=>{
+
+		if(result === false){
+
+    clearInterval(timer);
+    return;
+
+}
 
         animation.textContent =
             Math.floor(
