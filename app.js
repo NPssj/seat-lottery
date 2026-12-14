@@ -244,16 +244,7 @@ async function drawSeat(){
 
     const name = selectedName;
 
-	const response =
-    await fetch(
-        "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
-        {
-             method:"POST",
-            body:JSON.stringify({
-                name:name
-            })
-        }
-    );
+
 
 const result =
     await response.json();
@@ -301,8 +292,19 @@ const result =
     let count = 0;
 
     const maxSeat = memberList.length;
+
+	const response =
+    await fetch(
+        "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
+        {
+             method:"POST",
+            body:JSON.stringify({
+                name:name
+            })
+        }
+    );
 	
-        );
+
 
 　　/* ルーレット演出 */
     const timer =
