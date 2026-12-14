@@ -267,8 +267,7 @@ seatNumber.style.color =
 
                 JSON.stringify(
                     drawnSeats
-                )
-            );
+                );
 
         }
 
