@@ -288,19 +288,21 @@ async function drawSeat(){
 
     const maxSeat = memberList.length;
 
-	const response =
-    await fetch(
-        "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
-        {
-             method:"POST",
-            body:JSON.stringify({
-                name:name
-            })
-        }
-    );
-const result =
-    await response.json();	
+	let result = null;
 
+    fetch(
+    "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
+    {
+        method:"POST",
+        body:JSON.stringify({
+            name:name
+        })
+    }
+)
+.then(r => r.json())
+.then(data => {
+    result = data;
+});
 
 　　/* ルーレット演出 */
     const timer =
@@ -316,7 +318,7 @@ const result =
 　　　　　
 
 　　　　/* 抽選結果確定 */
-　　　　　　if(count > 15){
+　　　　　　if(count > 15 && result){
 
             clearInterval(timer);
 
