@@ -240,9 +240,27 @@ function shuffle(array){
 
 /* 抽選 */
 
-function drawSeat(){
+async function drawSeat(){
 
     const name = selectedName;
+
+	const response =
+    await fetch(
+        "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":
+                "application/json"
+            },
+            body:JSON.stringify({
+                name:name
+            })
+        }
+    );
+
+const result =
+    await response.json();
 
 　　/* 抽選済み確認 */
     const drawnSeats =
@@ -314,10 +332,14 @@ function drawSeat(){
             animation.style.display =
                 "none";
 
-           document.getElementById(
-    		"seatNumber"
-		).textContent =
-    		assignments[name];
+          document.getElementById(
+    			"seatNumber"
+			).textContent =
+    			result.seat;
+
+		  alert(
+    		`グループ色：${result.color}`
+			);
 　
 
             document.getElementById(
