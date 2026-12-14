@@ -244,11 +244,6 @@ async function drawSeat(){
 
     const name = selectedName;
 
-
-
-const result =
-    await response.json();
-
 　　/* 抽選済み確認 */
     const drawnSeats =
         JSON.parse(
@@ -304,7 +299,8 @@ const result =
             })
         }
     );
-	
+const result =
+    await response.json();	
 
 
 　　/* ルーレット演出 */
