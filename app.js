@@ -213,15 +213,20 @@ fetch(
             `${name}さんは抽選済みです\n${data.seat}番席`
         );
 
-        closeConfirm();
-
         return;
     }
 
     result = data;
 
-});
+    document.getElementById(
+        "confirmCard"
+    ).style.display = "none";
 
+    document.getElementById(
+        "resultCard"
+    ).style.display = "block";
+
+});
 　　/* ルーレット演出 */
     const timer =
         setInterval(()=>{
