@@ -287,7 +287,6 @@ async function drawSeat(){
     let count = 0;
 
     const maxSeat = memberList.length;
-　　　);
 
 	const response =
     await fetch(
