@@ -248,11 +248,7 @@ async function drawSeat(){
     await fetch(
         "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
         {
-            method:"POST",
-            headers:{
-                "Content-Type":
-                "application/json"
-            },
+             method:"POST",
             body:JSON.stringify({
                 name:name
             })
