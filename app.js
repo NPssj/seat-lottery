@@ -239,7 +239,7 @@ async function drawSeat(){
 　　　　　
 
 　　　　/* 抽選結果確定 */
-　　　　　　if(count > 15 && result){
+　　　　　　if(count > 40 && result){
 
             clearInterval(timer);
 
