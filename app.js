@@ -11,7 +11,7 @@ let selectedName = "";
 
 /* 管理者モード */
 
-window.onload = () => {
+window.onload = async () => {
 
     const isAdmin =
         location.search.includes("admin");
@@ -61,6 +61,21 @@ window.onload = () => {
             JSON.parse(savedMembers);
 
     }
+	try {
+
+    const response =
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec"
+        );
+
+    memberList =
+        await response.json();
+
+} catch(error) {
+
+    console.error(error);
+
+}
 
 
 };
