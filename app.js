@@ -325,14 +325,26 @@ const result =
 
           document.getElementById(
     			"seatNumber"
-			).textContent =
-    			result.seat;
+		).textContent =
+    		result.seat;
 
-		  alert(
-    		`グループ色：${result.color}`
-			);
-　
+		const seatNumber =
+    		document.getElementById(
+       			 "seatNumber"
+   			 );
 
+		const colorMap = {
+   		 "赤":"#e53935",
+         "青":"#1e88e5",
+         "緑":"#43a047",
+         "黄":"#fdd835",
+         "紫":"#8e24aa"
+};
+
+seatNumber.style.color =
+    colorMap[result.color];
+
+		 
             document.getElementById(
                 "seatResult"
             ).style.display =
