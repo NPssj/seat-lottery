@@ -165,15 +165,7 @@ async function drawSeat(){
 
     const name = selectedName;
 
-　　/* 抽選済み確認 */
 
-        alert(
-            `${name}さんは抽選済みです\n${drawnSeats[name]}番席`
-        );
-
-        return;
-
-    }
     document.getElementById(
     "confirmCard"
 ).style.display = "none";
@@ -203,7 +195,7 @@ async function drawSeat(){
 
 	let result = null;
 
-    fetch(
+fetch(
     "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
     {
         method:"POST",
@@ -214,7 +206,20 @@ async function drawSeat(){
 )
 .then(r => r.json())
 .then(data => {
+
+    if(data.error){
+
+        alert(
+            `${name}さんは抽選済みです\n${data.seat}番席`
+        );
+
+        closeConfirm();
+
+        return;
+    }
+
     result = data;
+
 });
 
 　　/* ルーレット演出 */
@@ -264,11 +269,6 @@ seatNumber.style.color =
                 "seatResult"
             ).style.display =
                 "block";
-
-                JSON.stringify(
-                    drawnSeats
-                );
-
         }
 
     },80);
