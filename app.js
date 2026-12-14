@@ -300,11 +300,8 @@ const result =
 
     let count = 0;
 
-    const maxSeat =
-        Math.max(
-            ...Object.values(
-                assignments
-            )
+    const maxSeat = memberList.length;
+	
         );
 
 　　/* ルーレット演出 */
@@ -344,7 +341,7 @@ const result =
                 "block";
 
             drawnSeats[name] =
-                assignments[name];
+    			result.seat;
 
             localStorage.setItem(
                 "drawnSeats",
