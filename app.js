@@ -166,14 +166,6 @@ async function drawSeat(){
     const name = selectedName;
 
 　　/* 抽選済み確認 */
-    const drawnSeats =
-        JSON.parse(
-            localStorage.getItem(
-                "drawnSeats"
-            )
-        ) || {};
-
-    if(drawnSeats[name]){
 
         alert(
             `${name}さんは抽選済みです\n${drawnSeats[name]}番席`
@@ -273,11 +265,6 @@ seatNumber.style.color =
             ).style.display =
                 "block";
 
-            drawnSeats[name] =
-    			result.seat;
-
-            localStorage.setItem(
-                "drawnSeats",
                 JSON.stringify(
                     drawnSeats
                 )
