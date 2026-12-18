@@ -55,6 +55,75 @@ body{
 
 }
 
+/* =========================
+   スマホ画面のレイアウト調整
+========================= */
+
+@media (max-width:768px){
+
+    /* タイトル画像 */
+    #titleLogo{
+
+        top:7%;
+
+        left:50%;
+
+        width:95vw;
+
+        height:auto;
+
+    }
+
+    /* 金筆ライン */
+    #brushLine{
+
+        top:23%;
+
+        left:50%;
+
+        width:95vw;
+
+        height:auto;
+
+        transform:translateX(-50%);
+
+    }
+
+    /* 説明文 */
+    #subTitle{
+
+        top:39%;
+
+        width:90%;
+
+        font-size:clamp(20px, 5.5vw, 28px);
+
+        line-height:1.5;
+
+    }
+
+    /* 名前検索欄の位置 */
+    #selectCard{
+
+        top:52%;
+
+        width:90%;
+
+        box-sizing:border-box;
+
+    }
+
+    /* 検索欄 */
+    #searchBox{
+
+        box-sizing:border-box;
+
+        font-size:clamp(18px, 4.5vw, 24px);
+
+    }
+
+}
+
 
 /* =========================
    タイトルロゴ
