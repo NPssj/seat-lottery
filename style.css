@@ -621,7 +621,66 @@ button{
     }
 
 }
+/* =========================
+   スマホ版・抽選結果画面
+========================= */
 
+@media (max-width:768px){
+
+    /* ルーレット中の数字 */
+    .rolling{
+
+        font-size:clamp(60px, 15vw, 90px);
+
+        font-weight:bold;
+
+        color:#ffd700;
+
+    }
+
+    /* 抽選結果の説明文 */
+    #seatResult p{
+
+        font-size:clamp(24px, 6vw, 32px);
+
+        color:#ffffff;
+
+        font-weight:bold;
+
+        text-shadow:
+          0 0 10px #000;
+
+    }
+
+    /* 確定した座席番号 */
+    #seatNumber{
+
+        font-size:clamp(80px, 20vw, 150px);
+
+        font-weight:900;
+
+        line-height:1.2;
+
+    }
+
+    /* 次の人へボタン */
+    #seatResult button{
+
+        width:min(300px, 85%);
+
+        min-height:65px;
+
+        padding:12px;
+
+        box-sizing:border-box;
+
+        font-size:clamp(20px, 5vw, 28px);
+
+        font-weight:bold;
+
+    }
+
+}
 
 
 
