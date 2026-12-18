@@ -51,6 +51,12 @@ body{
 
         background-attachment:scroll;
 
+       /* 画面高さに固定 */
+       min-height:100vh;
+   　  min-height:100dvh;
+
+　　   overflow:hidden;
+
     }
 
 }
