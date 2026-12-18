@@ -124,6 +124,22 @@ body{
 
 }
 
+/* PCでは改行しない */
+
+.mobile-br{
+    display:none;
+}
+
+/* スマホでは改行する */
+
+@media (max-width:768px){
+
+    .mobile-br{
+        display:block;
+    }
+
+}
+
 
 /* =========================
    タイトルロゴ
