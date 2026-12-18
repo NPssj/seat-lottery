@@ -517,7 +517,7 @@ button{
 
     position:fixed;
 
-    top:33%;
+    top:36%;
 
     left:50%;
 
@@ -533,7 +533,7 @@ button{
     /* 説明文 */
     #subTitle{
 
-        top:43%;
+        top:45;
 
         width:90%;
 
@@ -546,7 +546,7 @@ button{
     /* 名前検索画面 */
     #selectCard{
 
-        top:50%;
+        top:52%;
 
         width:90%;
 
