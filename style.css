@@ -73,7 +73,7 @@ body{
     /* タイトル画像 */
     #titleLogo{
 
-        top:10%;
+        top:17%;
 
         left:50%;
 
@@ -101,11 +101,11 @@ body{
     /* 説明文 */
     #subTitle{
 
-        top:36%;
+        top:32%;
 
         width:90%;
 
-        font-size:clamp(23px, 5.5vw, 30px);
+        font-size:clamp(23px, 5.5vw, 40px);
 
         line-height:1.5;
 
@@ -114,7 +114,7 @@ body{
     /* 名前検索画面 */
     #selectCard{
 
-        top:47%;
+        top:38%;
 
         width:90%;
 
@@ -613,6 +613,31 @@ button{
     text-shadow:
       0 0 10px #000,
       0 0 20px #000;
+
+}
+
+/* =========================
+   確認メッセージの中央揃え
+========================= */
+
+#confirmCard .confirm-message {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 1.5;
+    align-self: stretch;
+}
+
+/* スマホだけ2行にする */
+
+@media (max-width:768px) {
+
+    #confirmCard .confirm-message span {
+        display: block;
+        width: 100%;
+        text-align: center;
+        white-space: nowrap;
+    }
 
 }
 
