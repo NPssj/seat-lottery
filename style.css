@@ -1,686 +1,1020 @@
-/* =========================
-   画面全体・背景設定
-========================= */
+/* =========================================
+   忘年会座席くじ
+   style.css
 
-html {
+   【構成】
+   01. 画面全体・背景
+   02. タイトル画像・金筆ライン
+   03. 検索画面
+   04. 共通ボタン・カード
+   05. 抽選確認画面
+   06. 抽選結果画面
+   07. スマホ専用設定
+
+   【基本方針】
+   ・PC版を基本設定とする
+   ・スマホ版は最後の @media で調整
+   ・JS、GASの抽選処理には影響させない
+========================================= */
+
+
+/* =========================================
+   01. 画面全体・背景
+========================================= */
+
+/*
+   【画面全体】
+
+   margin        → 外側の余白
+   padding       → 内側の余白
+   height        → 画面の高さ
+   overflow      → スクロールの制御
+*/
+
+html,
+body {
+
     margin: 0;
+
     padding: 0;
 
     width: 100%;
+
     height: 100%;
 
     overflow: hidden;
+
 }
 
 body {
-    margin: 0;
-    padding: 0;
 
-    width: 100%;
     height: 100vh;
     height: 100dvh;
 
-    overflow: hidden;
-
+    /* PC用背景画像 */
     background-image: url("background2.png");
+
+    /* 背景を画面全体に表示 */
     background-size: cover;
+
+    /* 背景の中心を表示 */
     background-position: center center;
+
+    /* 背景の繰り返し禁止 */
     background-repeat: no-repeat;
+
+    /* PCでは背景を固定 */
     background-attachment: fixed;
-}
-/* =========================
-   PCでは改行なし
-========================= */
-
-.mobile-br{
-    display:none;
-}
-
-/* =========================
-   タイトルロゴ
-========================= */
-
-#titleLogo{
-
-    position:fixed;
-
-    top:8%;
-
-    left:47%;
-
-    transform:translateX(-50%);
-
-    width:min(1100px, 90vw);
-
-　　height:auto;
-
-    z-index:1000;
-
-    pointer-events:none;
-
-    filter:
-        drop-shadow(0 0 15px gold);
 
 }
 
-/* =========================
-   金筆ライン
-========================= */
 
-#brushLine{
+/* =========================================
+   02. タイトル画像・金筆ライン
+========================================= */
 
-    position:fixed;
 
-    top:31%;
+/*
+   【タイトル画像】
 
-    left:50%;
+   表示：
+   「座席くじ」の金色タイトル
 
-    width:min(65vw, 650px);
+   top    → 上下位置
+   left   → 左右位置
+   width  → 画像の大きさ
+*/
+
+#titleLogo {
+
+    position: fixed;
+
+    top: 8%;
+
+    left: 47%;
+
+    transform: translateX(-50%);
+
+    width: min(1100px, 90vw);
+
+    height: auto;
+
+    z-index: 1000;
+
+    pointer-events: none;
+
+    /* 金色の光彩 */
+    filter: drop-shadow(0 0 15px gold);
+
+}
+
+
+/*
+   【金筆ライン】
+
+   表示：
+   タイトル付近の金色の筆ライン
+
+   top       → 上下位置
+   width     → 元画像の表示幅
+   scaleX    → 横方向の拡大倍率
+
+   ※scaleXは縦の高さを変えない
+*/
+
+#brushLine {
+
+    position: fixed;
+
+    top: 31%;
+
+    left: 50%;
+
+    width: min(65vw, 650px);
+
+    height: auto;
 
     transform:
         translateX(-50%)
         scaleX(2.9);
-        
 
-    z-index:999;
+    z-index: 999;
 
-    pointer-events:none;
+    pointer-events: none;
 
 }
 
 
+/* =========================================
+   03. 名前検索画面
+========================================= */
 
-/* =========================
-   説明文
-========================= */
 
-#subTitle{
+/*
+   【検索画面の説明文】
 
-    position:fixed;
+   表示：
+   「お名前を検索して、
+     くじを引いてください」
 
-    top:45%;
+   top         → 上下位置
+   font-size   → 文字サイズ
+   line-height → 行間
+*/
 
-    left:50%;
+#subTitle {
 
-    transform:translateX(-50%);
+    position: fixed;
 
-    text-align:center;
+    top: 45%;
 
-    font-size:clamp(12px, 3vw, 40px);
+    left: 50%;
 
-    font-weight:bold;
+    transform: translateX(-50%);
 
-    line-height:1.6;
+    width: 90%;
+
+    text-align: center;
+
+    font-size: clamp(12px, 3vw, 40px);
+
+    font-weight: bold;
+
+    line-height: 1.6;
 
     font-family:
-      "Yu Mincho",
-      "Hiragino Mincho ProN",
-      serif;
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
 
-    color:#fff8dc;
+    color: #fff8dc;
 
-   text-shadow:
-    0 0 8px rgba(0,0,0,.8),
-    0 0 15px rgba(0,0,0,.5);
+    text-shadow:
+        0 0 8px rgba(0,0,0,.8),
+        0 0 15px rgba(0,0,0,.5);
 
-    z-index:1000;
+    z-index: 1000;
 
 }
 
 
-/* =========================
-   共通カード
-========================= */
+/*
+   【名前検索画面全体】
 
-.card{
+   表示：
+   名前入力欄と検索候補
 
-    backdrop-filter:none;
+   top   → 検索画面全体の上下位置
+   width → 検索画面の横幅
+*/
 
-    border-radius:15px;
+#selectCard {
 
-    padding:20px;
+    position: fixed;
 
-    margin-bottom:20px;
+    top: 55%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(700px, 90vw);
+
+    box-sizing: border-box;
+
+    background: none;
+
+    box-shadow: none;
+
+    border: none;
+
+}
+
+
+/*
+   【名前入力欄】
+
+   表示：
+   「お名前を入力してください」
+
+   height      → 入力欄の高さ
+   font-size   → 入力文字の大きさ
+   border      → 金色の枠線
+*/
+
+#searchBox {
+
+    width: 100%;
+
+    height: 60px;
+
+    box-sizing: border-box;
+
+    background: #fffdf5;
+
+    border: 7px solid #d4af37;
+
+    border-radius: 20px;
+
+    font-size: 24px;
+
+    text-align: center;
+
+}
+
+
+/*
+   【検索候補一覧】
+
+   表示：
+   検索した参加者の名前一覧
+
+   repeat(2,1fr) → 横2列表示
+   gap           → ボタン同士の間隔
+*/
+
+#memberList {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+    max-height: 30dvh;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+}
+
+
+/*
+   【検索候補ボタン】
+
+   表示：
+   「田中」「佐藤」などの参加者名
+
+   height      → ボタンの高さ
+   font-size   → 名前の文字サイズ
+*/
+
+.member-btn {
+
+    height: 70px;
+
+    margin-top: 0;
+
+    border-radius: 16px;
+
+    font-size: clamp(14px, 0.9rem + 0.5vw, 20px);
+
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f1d17c,
+            #c79613
+        );
+
+    color: #7a0000;
+
+    transition: .2s;
+
+}
+
+
+/* =========================================
+   04. 共通カード・ボタン
+========================================= */
+
+
+/*
+   【共通カード】
+
+   検索画面・確認画面・結果画面の
+   基本となるデザイン
+*/
+
+.card {
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-sizing: border-box;
 
     box-shadow:
-      0 3px 10px rgba(0,0,0,.1);
+        0 3px 10px rgba(0,0,0,.1);
 
-    max-width:900px;
+    max-width: 900px;
 
-    margin:auto;
-
-}
-
-
-/* =========================
-   参加者検索画面
-========================= */
-
-#selectCard{
-
-    /* 画面中央配置 */
-    position:fixed;
-
-    top:55%;
-
-    left:50%;
-
-    transform:
-      translate(-50%);
-
-    width:min(700px, 90vw);
-
-    box-sizing:border-box;
-
-    /* 背景を透過 */
-    background:none;
-
-    box-shadow:none;
-
-    border:none;
+    margin: auto;
 
 }
 
 
-/* =========================
-   共通ボタン
-========================= */
+/*
+   【共通ボタン】
 
-button{
+   アプリ内のボタンの基本デザイン
 
-    width:100%;
+   ※個別のボタンサイズは後で指定
+*/
 
-    padding:14px;
+button {
 
-    margin-top:10px;
+    width: 100%;
 
-    border:none;
+    padding: 14px;
 
-    border-radius:10px;
+    margin-top: 10px;
 
-    font-size:18px;
+    border: none;
 
-    cursor:pointer;
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    cursor: pointer;
 
     background:
-      linear-gradient(
-        180deg,
-        #f1d17c,
-        #c79613
-      );
+        linear-gradient(
+            180deg,
+            #f1d17c,
+            #c79613
+        );
 
-    color:#7a0000;
-
-}
-
-
-/* =========================
-   検索候補ボタン
-========================= */
-
-.member-btn{
-
-    height:70px;
-
-    margin-top:0;
-
-    border-radius:16px;
-
-    font-size:clamp(14px, 0.9rem + 0.5vw, 20px);
-
-    font-weight:bold;
-
-    background:
-      linear-gradient(
-        180deg,
-        #f1d17c,
-        #c79613
-      );
-
-    color:#7a0000;
-
-    transition:.2s;
+    color: #7a0000;
 
 }
 
 
-/* =========================
-   非表示用
-   確認画面・結果画面
-========================= */
+/*
+   【確認画面・結果画面の初期状態】
 
-.result{
+   最初は非表示にする
 
-    display:none;
+   JSで画面を切り替えるため
+   display:none は削除しない
+*/
 
-    text-align:center;
+.result {
+
+    display: none;
+
+    text-align: center;
 
 }
 
 
-/* =========================
-   結果の席番号表示
-========================= */
+/* =========================================
+   05. 抽選確認画面
+========================================= */
 
-.seat{
 
-    font-size:clamp(14px, 5vw, 75px);
+/*
+   【抽選確認画面全体】
 
-    color:#ffd700;
+   表示：
+   「○○さん」
+   「こちらのお名前でよろしいですか？」
+   「抽選する！」
+   「戻る」
+
+   top   → 画面全体の上下位置
+   width → 確認画面の横幅
+*/
+
+#confirmCard {
+
+    position: fixed;
+
+    top: 55%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(1400px, 95vw);
+
+    max-width: none;
+
+    box-sizing: border-box;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: none;
+
+    box-shadow: none;
+
+}
+
+
+/*
+   【抽選確認画面の名前】
+
+   表示：
+   「○○さん」
+
+   font-size → 名前全体の文字サイズ
+*/
+
+#confirmCard h2 {
+
+    margin: 0;
+
+    font-size: clamp(24px, 5vw, 100px);
+
+    font-weight: 900;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    max-width: 100%;
 
     text-shadow:
-      0 0 20px #000,
-      0 0 40px #000;
-　
+        0 0 10px #000,
+        0 0 20px #000;
 
 }
 
 
-/* =========================
-   抽選アニメーション数字
-========================= */
-
-.rolling{
-
-    font-size:clamp(36px, 3vw, 75px);
-
-    margin:20px;
-
-}
-
-
-/* =========================
-   検索欄
-========================= */
-
-#searchBox{
-
-    width:100%;
-
-    background:#fffdf5;
-
-    border:7px solid #d4af37;
-
-    border-radius:20px;
-
-    height:60px;
-
-    font-size:24px;
-
-    text-align:center;
-   box-sizing:border-box;
-
-
-}
-
-
-/* =========================
-   候補一覧
-========================= */
-
-#memberList{
-
-    display:grid;
-
-    grid-template-columns:
-      repeat(2,1fr);
-
-    gap:10px;
-
-}
-
-
-/* =========================
-   抽選確認画面
-========================= */
-
-#confirmCard{
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-}
-
-
-
-/* =========================
-   抽選確認画面
-   抽選結果画面
-========================= */
-
-#confirmCard{
-
-    position:fixed;
-
-    top:55%;
-
-    left:50%;
-
-    transform:
-      translate(-50%,-50%);
-
-    width:min(1400px, 95vw);
-    box-sizing:border-box;
-
-    background:none;
-
-    box-shadow:none;
-
-}
-
-#confirmCard h2{
-
-    margin:0;
-
-    font-size:clamp(24px, 5vw, 100px);
-
-    font-weight:900;
-
-    color:#ffffff;
-
-    text-shadow:
-      0 0 10px #000,
-      0 0 20px #000;
-
-    white-space:nowrap;
-
-    max-width:100%;
-
-}
-
-#confirmCard p{
-
-    margin:15px 0;
-
-    font-size:clamp(18px, 3vw, 65px);
-
-    color:#ffffff;
-
-    text-shadow:
-      0 0 10px #000;
-
-}
-
-#confirmCard button{
-
-    width:min(350px, 100%);
-
-    min-height:60px;
-
-    height:auto;
-
-    margin-top:10px;
-
-    font-size:clamp(18px, 1rem + 1.5vw, 32px);
-
-    font-weight:bold;
-
-}
-
-
-#resultCard{
-
-    position:fixed;
-
-    top:50%;
-
-    left:50%;
-
-    transform:
-      translate(-50%,-50%);
-
-    width:100%;
-
-    max-width:none;
-
-    background:none;
-
-    box-shadow:none;
-
-   font-size:clamp(12px,1.5vw, 24px);
-
-}
-
-/* 名前の「さん」だけ小さくする */
-
-.name-suffix {
-    font-size: 0.45em;
-}
-
-/* 抽選結果画面の名前 */
-
-#userName{
-
-    font-size:clamp(24px, 5vw, 150px);
-
-    font-weight:900;
-
-    color:#ffffff;
-
-    white-space:nowrap;
-
-    margin:0;
-
-    text-shadow:
-      0 0 10px #000,
-      0 0 20px #000;
-
-}
-
-/* =========================
-   確認メッセージの中央揃え
-========================= */
+/*
+   【確認メッセージ】
+
+   表示：
+   「こちらのお名前で」
+   「よろしいですか？」
+
+   font-size   → 文字サイズ
+   line-height → 2行の間隔
+*/
 
 #confirmCard .confirm-message {
+
+    margin: 15px 0;
+
     width: 100%;
+
     box-sizing: border-box;
+
     text-align: center;
-    line-height: 1.5;
+
     align-self: stretch;
+
+    font-size: clamp(18px, 3vw, 65px);
+
+    line-height: 1.5;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #000;
+
 }
 
 
-/* =========================
-   スマホ背景
-========================= */
+/*
+   【抽選確認画面のボタン】
+
+   表示：
+   「抽選する！」
+   「戻る」
+
+   width      → ボタンの横幅
+   min-height → ボタンの最低高さ
+   font-size  → ボタン内の文字サイズ
+*/
+
+#confirmCard button {
+
+    width: min(350px, 100%);
+
+    min-height: 60px;
+
+    height: auto;
+
+    margin-top: 10px;
+
+    font-size: clamp(18px, 1rem + 1.5vw, 32px);
+
+    font-weight: bold;
+
+}
+
+
+/*
+   【名前の「さん」だけ小さくする】
+
+   表示：
+   「○○さん」の「さん」
+
+   0.45em → 名前の45%の文字サイズ
+*/
+
+.name-suffix {
+
+    font-size: 0.45em;
+
+}
+
+
+/* =========================================
+   06. 抽選結果画面
+========================================= */
+
+
+/*
+   【抽選結果画面全体】
+
+   表示：
+   「○○さん」
+   ルーレット数字
+   「あなたのお席は」
+   座席番号
+   「番です！」
+   「次の人へ」
+
+   top → 結果画面全体の上下位置
+*/
+
+#resultCard {
+
+    position: fixed;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    max-width: none;
+
+    background: none;
+
+    box-shadow: none;
+
+    text-align: center;
+
+}
+
+
+/*
+   【抽選結果画面の名前】
+
+   表示：
+   「○○さん」
+
+   font-size → 名前の文字サイズ
+*/
+
+#userName {
+
+    margin: 0;
+
+    font-size: clamp(24px, 5vw, 150px);
+
+    font-weight: 900;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 10px #000,
+        0 0 20px #000;
+
+}
+
+
+/*
+   【ルーレット中の数字】
+
+   表示：
+   抽選中に切り替わる数字
+
+   font-size → 数字の大きさ
+*/
+
+.rolling {
+
+    font-size: clamp(60px, 6vw, 100px);
+
+    font-weight: bold;
+
+    color: #ffd700;
+
+    margin: 20px;
+
+}
+
+
+/*
+   【抽選結果の説明文】
+
+   表示：
+   「あなたのお席は」
+   「番です！🎊」
+
+   font-size → 説明文の大きさ
+
+   ※PC・スマホ共通
+*/
+
+#seatResult p {
+
+    font-size: clamp(26px, 3vw, 55px);
+
+    font-weight: bold;
+
+    line-height: 1.4;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #000;
+
+}
+
+
+/*
+   【確定した座席番号】
+
+   表示：
+   「9」などの抽選結果
+
+   font-size → 座席番号の大きさ
+
+   ※文字色はJSで変更する
+*/
+
+#seatNumber {
+
+    font-size: clamp(80px, 8vw, 150px);
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    color: #ffd700;
+
+    text-shadow:
+        0 0 20px #000,
+        0 0 40px #000;
+
+}
+
+
+/*
+   【次の人へボタン】
+
+   表示：
+   「次の人へ」
+
+   width     → ボタンの横幅
+   max-width → 最大横幅
+   margin    → 中央配置と上下間隔
+*/
+
+#seatResult button {
+
+    display: block;
+
+    width: 80%;
+
+    max-width: 350px;
+
+    min-height: 65px;
+
+    margin: 20px auto 0;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    font-size: clamp(20px, 2vw, 30px);
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================
+   07. スマホ専用設定
+
+   画面幅768px以下で適用
+
+   ※PC版の設定を上書きする
+========================================= */
 
 @media (max-width:768px) {
 
+
+    /* =====================================
+       スマホ背景
+
+       backgroundphone.png を表示
+    ===================================== */
+
     body {
+
         background-image: url("backgroundphone.png");
+
         background-size: cover;
+
         background-position: center center;
+
         background-repeat: no-repeat;
+
         background-attachment: scroll;
-    }
-
-}
-/* =========================
-   スマホ画面のレイアウト調整
-========================= */
-
-@media (max-width:768px){
-
-    /* タイトル画像 */
-    #titleLogo{
-    top:27%;
-    left:47%;
-    width:95vw;
-    height:auto;
-}
-
-    /* 金筆ライン */
-  #brushLine{
-
-    position:fixed;
-
-    top:36%;
-
-    left:50%;
-
-    width:95vw;
-
-    height:auto;
-　　transform:translateX(-50%) scaleX(2.5);
-    clip-path:inset(5% 0 5% 0);
-  }
-
-
-    /* 説明文 */
-    #subTitle{
-
-        top:45;
-
-        width:90%;
-
-        font-size:clamp(23px, 5.5vw, 48px);
-
-        line-height:1.5;
 
     }
 
-    /* 名前検索画面 */
-    #selectCard{
 
-        top:52%;
+    /* =====================================
+       スマホ・タイトル画像
 
-        width:90%;
+       top   → 上下位置
+       left  → 左右位置
+       width → タイトルの大きさ
+    ===================================== */
 
-        box-sizing:border-box;
+    #titleLogo {
 
-    }
+        top: 27%;
 
-    /* 検索欄 */
-    #searchBox{
+        left: 47%;
 
-        box-sizing:border-box;
+        width: 95vw;
 
-        font-size:clamp(14px, 4.5vw, 24px);
-
-    }
-
-    /* 確認メッセージ */
-    #confirmCard p{
-
-        margin:15px 0;
-
-        width:100%;
-
-        box-sizing:border-box;
-
-        text-align:center;
-
-        font-size:clamp(20px, 3vw, 65px);
-
-        line-height:1.4;
-
-        color:#ffffff;
-
-        text-shadow:
-          0 0 10px #000;
+        height: auto;
 
     }
 
-    /* 確認画面ボタン */
-    #confirmCard button{
 
-        width:min(280px, 80%);
+    /* =====================================
+       スマホ・金筆ライン
 
-        height:auto;
+       top    → 上下位置
+       scaleX → 横方向の拡大倍率
+       clip-path → 上下の表示範囲をカット
+    ===================================== */
 
-        min-height:58px;
+    #brushLine {
 
-        padding:12px;
+        top: 36%;
 
-        box-sizing:border-box;
+        left: 50%;
 
-        font-size:clamp(14px, 4.5vw, 24px);
+        width: 95vw;
 
-        margin-top:12px;
+        height: auto;
+
+        transform:
+            translateX(-50%)
+            scaleX(2.5);
+
+        clip-path: inset(5% 0 5% 0);
 
     }
 
-    /* スマホだけ改行 */
-    .mobile-br{
 
-        display:initial;
+    /* =====================================
+       スマホ・検索説明文
+
+       表示：
+       「お名前を検索して、
+         くじを引いてください」
+
+       top → 上下位置
+       font-size → 文字サイズ
+    ===================================== */
+
+    #subTitle {
+
+        top: 45%;
+
+        width: 90%;
+
+        font-size: clamp(23px, 5.5vw, 48px);
+
+        line-height: 1.5;
 
     }
 
-}
-   /* スマホだけ2行にする */
+
+    /* =====================================
+       スマホ・検索画面
+
+       top   → 検索欄全体の上下位置
+       width → 横幅
+    ===================================== */
+
+    #selectCard {
+
+        top: 52%;
+
+        width: 90%;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* =====================================
+       スマホ・名前入力欄
+
+       font-size → 入力文字の大きさ
+    ===================================== */
+
+    #searchBox {
+
+        font-size: clamp(14px, 4.5vw, 24px);
+
+    }
+
+
+    /* =====================================
+       スマホ・確認画面
+
+       表示：
+       「○○さん」
+       「こちらのお名前で」
+       「よろしいですか？」
+    ===================================== */
+
+    #confirmCard .confirm-message {
+
+        margin: 15px 0;
+
+        font-size: clamp(20px, 3vw, 65px);
+
+        line-height: 1.4;
+
+    }
+
+
+    /* 確認メッセージをスマホだけ2行表示 */
 
     #confirmCard .confirm-message span {
+
         display: block;
+
         width: 100%;
+
         text-align: center;
+
         white-space: nowrap;
+
+    }
+
+
+    /* =====================================
+       スマホ・確認画面ボタン
+
+       表示：
+       「抽選する！」
+       「戻る」
+    ===================================== */
+
+    #confirmCard button {
+
+        width: min(280px, 80%);
+
+        min-height: 58px;
+
+        height: auto;
+
+        padding: 12px;
+
+        box-sizing: border-box;
+
+        font-size: clamp(14px, 4.5vw, 24px);
+
+        margin-top: 12px;
+
+    }
+
+
+    /* =====================================
+       スマホ・ルーレット数字
+
+       font-size → 抽選中の数字の大きさ
+    ===================================== */
+
+    .rolling {
+
+        font-size: clamp(60px, 15vw, 90px);
+
+    }
+
+
+    /* =====================================
+       スマホ・抽選結果の説明文
+
+       表示：
+       「あなたのお席は」
+       「番です！🎊」
+    ===================================== */
+
+    #seatResult p {
+
+        font-size: clamp(24px, 6vw, 32px);
+
+    }
+
+
+    /* =====================================
+       スマホ・確定した座席番号
+
+       font-size → 座席番号の大きさ
+    ===================================== */
+
+    #seatNumber {
+
+        font-size: clamp(80px, 20vw, 200px);
+
+    }
+
+
+    /* =====================================
+       スマホ・次の人へボタン
+
+       width     → 横幅
+       max-width → 最大横幅
+    ===================================== */
+
+    #seatResult button {
+
+        width: 65%;
+
+        max-width: 300px;
+
+        font-size: clamp(20px, 5vw, 28px);
+
+    }
+
+
+    /* =====================================
+       スマホだけ改行
+
+       検索画面の説明文に使用
+    ===================================== */
+
+    .mobile-br {
+
+        display: initial;
+
     }
 
 }
-/* =========================
-   スマホ版・抽選結果画面
-========================= */
-
-@media (max-width:768px){
-
-    /* ルーレット中の数字 */
-    .rolling{
-
-        font-size:clamp(60px, 15vw, 90px);
-
-        font-weight:bold;
-
-        color:#ffd700;
-
-    }
-
-    /* 抽選結果の説明文 */
-    #seatResult p{
-
-        font-size:clamp(24px, 6vw, 32px);
-
-        color:#ffffff;
-
-        font-weight:bold;
-
-        text-shadow:
-          0 0 10px #000;
-
-    }
-
-    /* 確定した座席番号 */
-    #seatNumber{
-
-        font-size:clamp(80px, 20vw, 200px);
-
-        font-weight:900;
-
-        line-height:1.2;
-
-    }
-
-    /* 次の人へボタン */
-    #seatResult button{
-
-        width:min(300px, 65%);
-
-        min-height:65px;
-
-        padding:12px;
-
-        box-sizing:border-box;
-
-        font-size:clamp(20px, 5vw, 28px);
-
-        font-weight:bold;
-
-    }
-
-}
-
-
-
