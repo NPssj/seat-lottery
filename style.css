@@ -1,62 +1,46 @@
-
-
-
 /* =========================
-   背景画像
+   画面全体・背景設定
 ========================= */
 
-body{
+html {
+    margin: 0;
+    padding: 0;
 
-    /* ブラウザ標準余白を削除 */
-    margin:0;
+    width: 100%;
+    height: 100%;
 
-    /* 内側余白なし */
-    padding:0;
-
-    /* 和風背景画像 */
-    background-image:url("background2.png");
-
-    /* 画面いっぱいに表示 */
-    background-size:cover;
-
-    /* 背景画像を中央配置 */
-    background-position:center center;
-
-    /* 背景を固定（スクロールしても動かない） */
-    background-attachment:fixed;
-
-    /* 画面高さに固定 */
-    min-height:100vh;
-   　min-height:100dvh;
-
-　　overflow:hidden;
-
-    /* スクロール禁止 */
-
+    overflow: hidden;
 }
 
-/* スマホ背景 */
+body {
+    margin: 0;
+    padding: 0;
 
-@media (max-width:768px){
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
-    body{
+    overflow: hidden;
 
-        background-image:url("backgroundphone.png");
+    background-image: url("background2.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 
-        background-size:cover;
+/* =========================
+   スマホ背景
+========================= */
 
-        background-position:center center;
+@media (max-width:768px) {
 
-        background-repeat:no-repeat;
-
-        background-attachment:scroll;
-
-       /* 画面高さに固定 */
-       min-height:100vh;
-   　  min-height:100dvh;
-
-　　   overflow:hidden;
-
+    body {
+        background-image: url("backgroundphone.png");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
     }
 
 }
