@@ -524,7 +524,7 @@ button{
     width:95vw;
 
     height:auto;
-　　transform:translateX(-50%) scaleX(3.0);
+　　transform:translateX(-50%) scaleX(2.7);
     clip-path:inset(5% 0 5% 0);
   }
 
