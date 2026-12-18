@@ -507,7 +507,7 @@ button{
     /* タイトル画像 */
     #titleLogo{
 
-        top:35%;
+        top:25%;
 
         left:50%;
 
@@ -520,7 +520,7 @@ button{
     /* 金筆ライン */
     #brushLine{
 
-        top:25%;
+        top:27%;
 
         left:50%;
 
@@ -535,7 +535,7 @@ button{
     /* 説明文 */
     #subTitle{
 
-        top:32%;
+        top:40%;
 
         width:90%;
 
@@ -548,7 +548,7 @@ button{
     /* 名前検索画面 */
     #selectCard{
 
-        top:38%;
+        top:55%;
 
         width:90%;
 
@@ -561,7 +561,7 @@ button{
 
         box-sizing:border-box;
 
-        font-size:clamp(18px, 4.5vw, 24px);
+        font-size:clamp(14px, 4.5vw, 24px);
 
     }
 
@@ -600,7 +600,7 @@ button{
 
         box-sizing:border-box;
 
-        font-size:clamp(18px, 4.5vw, 24px);
+        font-size:clamp(14px, 4.5vw, 24px);
 
         margin-top:12px;
 
