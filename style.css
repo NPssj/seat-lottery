@@ -437,6 +437,12 @@ button{
 
 }
 
+/* 名前の「さん」だけ小さくする */
+
+.name-suffix {
+    font-size: 0.45em;
+}
+
 
 
 
