@@ -64,7 +64,7 @@ body{
     /* タイトル画像 */
     #titleLogo{
 
-        top:7%;
+        top:10%;
 
         left:50%;
 
@@ -77,7 +77,7 @@ body{
     /* 金筆ライン */
     #brushLine{
 
-        top:23%;
+        top:20%;
 
         left:50%;
 
@@ -92,11 +92,11 @@ body{
     /* 説明文 */
     #subTitle{
 
-        top:39%;
+        top:36%;
 
         width:90%;
 
-        font-size:clamp(20px, 5.5vw, 28px);
+        font-size:clamp(23px, 5.5vw, 30px);
 
         line-height:1.5;
 
@@ -105,7 +105,7 @@ body{
     /* 名前検索欄の位置 */
     #selectCard{
 
-        top:52%;
+        top:47%;
 
         width:90%;
 
@@ -119,6 +119,16 @@ body{
         box-sizing:border-box;
 
         font-size:clamp(18px, 4.5vw, 24px);
+
+    }
+
+}
+
+#confirmCard p{
+
+        font-size:clamp(24px, 5.5vw, 32px);
+
+        line-height:1.4;
 
     }
 
