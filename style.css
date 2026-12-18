@@ -507,15 +507,15 @@ button{
     /* タイトル画像 */
     #titleLogo{
 
-        top:25%;
+    top:50%;
 
-        left:50%;
+    left:50%;
 
-        width:95vw;
+    width:50vw;
 
-        height:auto;
+    height:auto;
 
-    }
+}
 
     /* 金筆ライン */
     #brushLine{
