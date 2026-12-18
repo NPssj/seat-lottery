@@ -362,7 +362,8 @@ button{
     transform:
       translate(-50%,-50%);
 
-    width:1400px;
+    width:min(1400px, 95vw);
+   　box-sizing:border-box;
 
     background:none;
 
@@ -374,7 +375,7 @@ button{
 
     margin:0;
 
-    font-size:clamp(32px, 5vw, 100px);
+    font-size:clamp(24px, 5vw, 100px);
 
     font-weight:900;
 
@@ -383,6 +384,10 @@ button{
     text-shadow:
       0 0 10px #000,
       0 0 20px #000;
+
+    white-space:nowrap;
+
+    max-width:100%;
 
 }
 
@@ -441,6 +446,26 @@ button{
 
 .name-suffix {
     font-size: 0.45em;
+}
+
+/* 抽選結果画面の名前 */
+
+#userName{
+
+    font-size:clamp(24px, 5vw, 100px);
+
+    font-weight:900;
+
+    color:#ffffff;
+
+    white-space:nowrap;
+
+    margin:0;
+
+    text-shadow:
+      0 0 10px #000,
+      0 0 20px #000;
+
 }
 
 
