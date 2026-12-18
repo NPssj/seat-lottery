@@ -28,23 +28,6 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
-
-/* =========================
-   スマホ背景
-========================= */
-
-@media (max-width:768px) {
-
-    body {
-        background-image: url("backgroundphone.png");
-        background-size: cover;
-        background-position: center center;
-        background-repeat: no-repeat;
-        background-attachment: scroll;
-    }
-
-}
-
 /* =========================
    PCでは改行なし
 ========================= */
@@ -52,125 +35,6 @@ body {
 .mobile-br{
     display:none;
 }
-
-
-/* =========================
-   スマホ画面のレイアウト調整
-========================= */
-
-@media (max-width:768px){
-
-    /* タイトル画像 */
-    #titleLogo{
-
-        top:35%;
-
-        left:50%;
-
-        width:95vw;
-
-        height:auto;
-
-    }
-
-    /* 金筆ライン */
-    #brushLine{
-
-        top:25%;
-
-        left:50%;
-
-        width:95vw;
-
-        height:auto;
-
-        transform:translateX(-50%);
-
-    }
-
-    /* 説明文 */
-    #subTitle{
-
-        top:32%;
-
-        width:90%;
-
-        font-size:clamp(23px, 5.5vw, 60px);
-
-        line-height:1.5;
-
-    }
-
-    /* 名前検索画面 */
-    #selectCard{
-
-        top:38%;
-
-        width:90%;
-
-        box-sizing:border-box;
-
-    }
-
-    /* 検索欄 */
-    #searchBox{
-
-        box-sizing:border-box;
-
-        font-size:clamp(18px, 4.5vw, 24px);
-
-    }
-
-    /* 確認メッセージ */
-    #confirmCard p{
-
-        margin:15px 0;
-
-        width:100%;
-
-        box-sizing:border-box;
-
-        text-align:center;
-
-        font-size:clamp(20px, 3vw, 65px);
-
-        line-height:1.4;
-
-        color:#ffffff;
-
-        text-shadow:
-          0 0 10px #000;
-
-    }
-
-    /* 確認画面ボタン */
-    #confirmCard button{
-
-        width:min(280px, 80%);
-
-        height:auto;
-
-        min-height:58px;
-
-        padding:12px;
-
-        box-sizing:border-box;
-
-        font-size:clamp(18px, 4.5vw, 24px);
-
-        margin-top:12px;
-
-    }
-
-    /* スマホだけ改行 */
-    .mobile-br{
-
-        display:initial;
-
-    }
-
-}
-
 
 /* =========================
    タイトルロゴ
@@ -618,9 +482,139 @@ button{
     align-self: stretch;
 }
 
-/* スマホだけ2行にする */
+
+/* =========================
+   スマホ背景
+========================= */
 
 @media (max-width:768px) {
+
+    body {
+        background-image: url("backgroundphone.png");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+    }
+
+}
+/* =========================
+   スマホ画面のレイアウト調整
+========================= */
+
+@media (max-width:768px){
+
+    /* タイトル画像 */
+    #titleLogo{
+
+        top:35%;
+
+        left:50%;
+
+        width:95vw;
+
+        height:auto;
+
+    }
+
+    /* 金筆ライン */
+    #brushLine{
+
+        top:25%;
+
+        left:50%;
+
+        width:95vw;
+
+        height:auto;
+
+        transform:translateX(-50%);
+
+    }
+
+    /* 説明文 */
+    #subTitle{
+
+        top:32%;
+
+        width:90%;
+
+        font-size:clamp(23px, 5.5vw, 60px);
+
+        line-height:1.5;
+
+    }
+
+    /* 名前検索画面 */
+    #selectCard{
+
+        top:38%;
+
+        width:90%;
+
+        box-sizing:border-box;
+
+    }
+
+    /* 検索欄 */
+    #searchBox{
+
+        box-sizing:border-box;
+
+        font-size:clamp(18px, 4.5vw, 24px);
+
+    }
+
+    /* 確認メッセージ */
+    #confirmCard p{
+
+        margin:15px 0;
+
+        width:100%;
+
+        box-sizing:border-box;
+
+        text-align:center;
+
+        font-size:clamp(20px, 3vw, 65px);
+
+        line-height:1.4;
+
+        color:#ffffff;
+
+        text-shadow:
+          0 0 10px #000;
+
+    }
+
+    /* 確認画面ボタン */
+    #confirmCard button{
+
+        width:min(280px, 80%);
+
+        height:auto;
+
+        min-height:58px;
+
+        padding:12px;
+
+        box-sizing:border-box;
+
+        font-size:clamp(18px, 4.5vw, 24px);
+
+        margin-top:12px;
+
+    }
+
+    /* スマホだけ改行 */
+    .mobile-br{
+
+        display:initial;
+
+    }
+
+}
+   /* スマホだけ2行にする */
 
     #confirmCard .confirm-message span {
         display: block;
@@ -630,7 +624,6 @@ button{
     }
 
 }
-
 
 
 
