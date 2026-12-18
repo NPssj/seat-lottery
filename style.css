@@ -507,7 +507,7 @@ button{
     /* タイトル画像 */
     #titleLogo{
     top:27%;
-    left:50%;
+    left:47%;
     width:95vw;
     height:auto;
 }
@@ -517,17 +517,15 @@ button{
 
     position:fixed;
 
-    top:50%;
+    top:40%;
 
     left:50%;
 
-    width:50vw;
+    width:95vw;
 
     height:auto;
 
     transform:translateX(-50%);
-
-    outline:3px solid blue;
 
 }
 
@@ -535,7 +533,7 @@ button{
     /* 説明文 */
     #subTitle{
 
-        top:40%;
+        top:52%;
 
         width:90%;
 
@@ -548,7 +546,7 @@ button{
     /* 名前検索画面 */
     #selectCard{
 
-        top:55%;
+        top:60%;
 
         width:90%;
 
