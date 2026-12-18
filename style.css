@@ -655,7 +655,7 @@ button{
     /* 確定した座席番号 */
     #seatNumber{
 
-        font-size:clamp(80px, 20vw, 150px);
+        font-size:clamp(80px, 20vw, 200px);
 
         font-weight:900;
 
@@ -666,7 +666,7 @@ button{
     /* 次の人へボタン */
     #seatResult button{
 
-        width:min(300px, 85%);
+        width:min(300px, 65%);
 
         min-height:65px;
 
