@@ -517,7 +517,7 @@ button{
 
     position:fixed;
 
-    top:32%;
+    top:33%;
 
     left:50%;
 
@@ -526,7 +526,7 @@ button{
     height:auto;
 
     transform:translateX(-50%);
-　　　　　　　scaleX(2.1);
+　　　　　　　scaleX(2.9);
 }
 
 
