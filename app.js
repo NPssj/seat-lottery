@@ -80,10 +80,17 @@ function filterMembers(){
                 ).style.display =
                 "flex";
 
-                document.getElementById(
-                    "confirmName"
-                ).textContent =
-                `${name}さん`;
+                const confirmName =
+   				 	document.getElementById("confirmName");
+
+				const suffix = document.createElement("span");
+					suffix.className = "name-suffix";
+					suffix.textContent = "さん";
+
+					confirmName.replaceChildren(
+    				document.createTextNode(name),
+    					suffix
+				);
                 
 		document.getElementById(
     			"titleLogo"
@@ -129,10 +136,17 @@ async function drawSeat(){
         "seatResult"
     ).style.display = "none";
 
-    document.getElementById(
-        "userName"
-    ).textContent =
-    `${name}さん`;
+    const userName =
+    document.getElementById("userName");
+
+const suffix = document.createElement("span");
+suffix.className = "name-suffix";
+suffix.textContent = "さん";
+
+userName.replaceChildren(
+    document.createTextNode(name),
+    suffix
+);
 
     const animation =
         document.getElementById(
