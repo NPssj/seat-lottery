@@ -56,6 +56,15 @@ body{
 }
 
 /* =========================
+   PCでは改行なし
+========================= */
+
+.mobile-br{
+    display:none;
+}
+
+
+/* =========================
    スマホ画面のレイアウト調整
 ========================= */
 
@@ -102,7 +111,7 @@ body{
 
     }
 
-    /* 名前検索欄の位置 */
+    /* 名前検索画面 */
     #selectCard{
 
         top:47%;
@@ -122,30 +131,52 @@ body{
 
     }
 
-}
+    /* 確認メッセージ */
+    #confirmCard p{
 
-#confirmCard p{
+        margin:15px 0;
 
-        font-size:clamp(24px, 5.5vw, 32px);
+        width:100%;
+
+        box-sizing:border-box;
+
+        text-align:center;
+
+        font-size:clamp(20px, 3vw, 65px);
 
         line-height:1.4;
 
+        color:#ffffff;
+
+        text-shadow:
+          0 0 10px #000;
+
     }
 
-}
+    /* 確認画面ボタン */
+    #confirmCard button{
 
-/* PCでは改行しない */
+        width:min(280px, 80%);
 
-.mobile-br{
-    display:none;
-}
+        height:auto;
 
-/* スマホでは改行する */
+        min-height:58px;
 
-@media (max-width:768px){
+        padding:12px;
 
+        box-sizing:border-box;
+
+        font-size:clamp(18px, 4.5vw, 24px);
+
+        margin-top:12px;
+
+    }
+
+    /* スマホだけ改行 */
     .mobile-br{
-        display:block;
+
+        display:initial;
+
     }
 
 }
