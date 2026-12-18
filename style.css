@@ -506,6 +506,16 @@ button{
 
     /* タイトル画像 */
     #titleLogo{
+    top:27%;
+    left:50%;
+    width:95vw;
+    height:auto;
+}
+
+    /* 金筆ライン */
+  #brushLine{
+
+    position:fixed;
 
     top:50%;
 
@@ -515,22 +525,12 @@ button{
 
     height:auto;
 
+    transform:translateX(-50%);
+
+    outline:3px solid blue;
+
 }
 
-    /* 金筆ライン */
-    #brushLine{
-
-        top:27%;
-
-        left:50%;
-
-        width:95vw;
-
-        height:auto;
-
-        transform:translateX(-50%);
-
-    }
 
     /* 説明文 */
     #subTitle{
