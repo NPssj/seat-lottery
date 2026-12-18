@@ -9,31 +9,7 @@ let selectedName = "";
 
 window.onload = async () => {
 
- 
 
-    const savedAssignments =
-        localStorage.getItem(
-            "seatAssignments"
-        );
-
-    const savedMembers =
-        localStorage.getItem(
-            "memberList"
-        );
-
-    if(savedAssignments){
-
-        assignments =
-            JSON.parse(savedAssignments);
-
-    }
-
-    if(savedMembers){
-
-        memberList =
-            JSON.parse(savedMembers);
-
-    }
 	try {
 
     const response =
