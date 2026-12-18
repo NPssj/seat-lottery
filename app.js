@@ -2,9 +2,6 @@
 /* =========================
    設定値・共通変数
 ========================= */
-
-const ADMIN_PASSWORD = "";
-
 let memberList = [];
 let selectedName = "";
 
@@ -12,30 +9,7 @@ let selectedName = "";
 
 window.onload = async () => {
 
-    const isAdmin =
-        location.search.includes("admin");
-
-    if(isAdmin){
-
-        const password = prompt(
-            "管理者パスワード"
-        );
-
-        if(password !== ADMIN_PASSWORD){
-
-            document.getElementById(
-                "adminPanel"
-            ).style.display = "none";
-
-        }
-
-    }else{
-
-        document.getElementById(
-            "adminPanel"
-        ).style.display = "none";
-
-    }
+ 
 
     const savedAssignments =
         localStorage.getItem(
