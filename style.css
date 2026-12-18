@@ -63,7 +63,7 @@ body {
     /* タイトル画像 */
     #titleLogo{
 
-        top:17%;
+        top:35%;
 
         left:50%;
 
@@ -76,7 +76,7 @@ body {
     /* 金筆ライン */
     #brushLine{
 
-        top:20%;
+        top:25%;
 
         left:50%;
 
@@ -95,7 +95,7 @@ body {
 
         width:90%;
 
-        font-size:clamp(23px, 5.5vw, 40px);
+        font-size:clamp(23px, 5.5vw, 60px);
 
         line-height:1.5;
 
