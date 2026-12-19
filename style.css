@@ -1082,6 +1082,7 @@ body {
    ・ログイン画面と検索画面で表示
 ===================================== */
 
+
 #goldCanvas {
 
     position: fixed;
@@ -1092,7 +1093,7 @@ body {
 
     height: 100%;
 
-    z-index: 1001;
+    z-index: 10000;
 
     pointer-events: none;
 
