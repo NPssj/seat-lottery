@@ -218,9 +218,12 @@ async function drawSeat() {
         return;
     }
 
-    isDrawing = true;
+   isDrawing = true;
 
-    const name = selectedName;
+/* 抽選開始で金粉を停止 */
+stopGoldAnimation();
+
+const name = selectedName;
 
     const confirmCard =
         document.getElementById("confirmCard");
@@ -356,9 +359,12 @@ async function drawSeat() {
         );
 
         resultCard.style.display = "none";
-        confirmCard.style.display = "flex";
+		confirmCard.style.display = "flex";
 
-        isDrawing = false;
+		/* エラー時は金粉を再開 */
+		startGoldAnimation();
+
+		isDrawing = false;
     }
 
 }
@@ -437,8 +443,175 @@ function nextPerson(){
 
     document.getElementById(
     "subTitle"
-    ).style.display =
-    "block";
+	).style.display = "block";
+
+	/* 検索画面に戻ったら金粉再開 */
+	startGoldAnimation();
 
 }
+
+/* =====================================
+   金粉Canvasアニメーション
+
+   ・ログイン画面から開始
+   ・名前検索・確認画面でも表示
+   ・抽選開始時に停止
+   ・戻ると再開
+===================================== */
+
+const goldCanvas =
+    document.getElementById("goldCanvas");
+
+const goldCtx =
+    goldCanvas.getContext("2d");
+
+let goldParticles = [];
+let goldAnimationId = null;
+let goldRunning = false;
+
+
+/* 画面サイズに合わせる */
+function resizeGoldCanvas() {
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    goldCanvas.width = Math.round(width * dpr);
+    goldCanvas.height = Math.round(height * dpr);
+
+    goldCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = width <= 768 ? 20 : 40;
+
+    goldParticles = Array.from(
+        { length: count },
+        () => createGoldParticle(width, height, true)
+    );
+}
+
+
+/* 金粉を1粒作る */
+function createGoldParticle(width, height, randomY = false) {
+
+    return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -10,
+        size: Math.random() * 2.5 + 1,
+        speed: Math.random() * 0.6 + 0.25,
+        drift: Math.random() * 0.8 - 0.4,
+        alpha: Math.random() * 0.5 + 0.35,
+        phase: Math.random() * Math.PI * 2
+    };
+}
+
+
+/* 金粉を描画する */
+function drawGoldParticles() {
+
+    if (!goldRunning) return;
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    goldCtx.clearRect(0, 0, width, height);
+
+    goldParticles.forEach((p, index) => {
+
+        p.y += p.speed;
+        p.x += p.drift;
+
+        p.phase += 0.025;
+
+        const glow =
+            p.alpha * (0.75 + Math.sin(p.phase) * 0.25);
+
+        goldCtx.beginPath();
+
+        goldCtx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        goldCtx.fillStyle =
+            `rgba(255, 215, 90, ${glow})`;
+
+        goldCtx.shadowColor = "#ffd700";
+        goldCtx.shadowBlur = 8;
+
+        goldCtx.fill();
+
+        goldCtx.shadowBlur = 0;
+
+        if (
+            p.y > height + 10 ||
+            p.x < -10 ||
+            p.x > width + 10
+        ) {
+            goldParticles[index] =
+                createGoldParticle(width, height);
+        }
+
+    });
+
+    goldAnimationId =
+        requestAnimationFrame(drawGoldParticles);
+}
+
+
+/* 金粉を開始 */
+function startGoldAnimation() {
+
+    if (goldRunning) return;
+
+    goldRunning = true;
+
+    goldCanvas.style.display = "block";
+
+    resizeGoldCanvas();
+
+    drawGoldParticles();
+}
+
+
+/* 金粉を停止 */
+function stopGoldAnimation() {
+
+    goldRunning = false;
+
+    if (goldAnimationId !== null) {
+        cancelAnimationFrame(goldAnimationId);
+        goldAnimationId = null;
+    }
+
+    goldCtx.clearRect(
+        0,
+        0,
+        goldCanvas.width,
+        goldCanvas.height
+    );
+
+    goldCanvas.style.display = "none";
+}
+
+
+/* 画面サイズ変更時 */
+window.addEventListener("resize", () => {
+
+    if (goldRunning) {
+        resizeGoldCanvas();
+    }
+
+});
+
+
+/* ページ起動時に開始 */
+startGoldAnimation();
 
