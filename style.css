@@ -883,7 +883,7 @@ body {
 
 /* スマホ・抽選確認画面の名前 */
 #confirmName {
-    font-size: clamp(40px, 14vw, 100px);
+    font-size: clamp(40px, 10vw, 100px);
 
   }
    
