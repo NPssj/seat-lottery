@@ -700,7 +700,7 @@ button {
 
 #seatNumber {
 
-    font-size: clamp(80px, 8vw, 150px);
+    font-size: clamp(80px, 8vw, 300px);
 
     font-weight: 900;
 
@@ -732,7 +732,7 @@ button {
 
     width: 80%;
 
-    max-width: 350px;
+    max-width: 200px;
 
     min-height: 65px;
 
@@ -822,7 +822,7 @@ button {
 
         transform:
             translateX(-50%)
-            scaleX(2.5);
+            scaleX(2.3);
 
         clip-path: inset(5% 0 5% 0);
 
@@ -954,7 +954,7 @@ button {
 
     .rolling {
 
-        font-size: clamp(60px, 15vw, 90px);
+        font-size: clamp(60px, 15vw, 100px);
 
     }
 
@@ -996,9 +996,7 @@ button {
 
     #seatResult button {
 
-        width: 65%;
-
-        max-width: 300px;
+        width: min(280px, 80%);
 
         font-size: clamp(20px, 5vw, 28px);
 
