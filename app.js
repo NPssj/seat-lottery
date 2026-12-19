@@ -486,7 +486,7 @@ function resizeGoldCanvas() {
 
     goldCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width <= 768 ? 20 : 40;
+    const count = width <= 768 ? 35 : 70;
 
     goldParticles = Array.from(
         { length: count },
