@@ -14,7 +14,28 @@
 </head>
 
 <body>
+<!-- =====================================
+     パスワード認証画面
+===================================== -->
 
+<div id="loginScreen">
+
+    <h2>忘年会 座席くじ</h2>
+
+    <p>会場に掲示されたパスワードを入力してね</p>
+
+    <input
+        type="password"
+        id="eventPassword"
+        placeholder="パスワード">
+
+    <button onclick="loginEvent()">
+        入場する
+    </button>
+
+    <p id="loginError"></p>
+
+</div>
 
 <img
     id="titleLogo"
