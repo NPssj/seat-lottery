@@ -2,8 +2,17 @@
    設定値・共通変数
 ========================= */
 
+/* 検索結果だけを保持 */
 let memberList = [];
+
 let selectedName = "";
+
+/* 全参加者数 */
+let memberCount = 0;
+
+/* 検索通信の管理 */
+let searchTimer = null;
+let searchRequestId = 0;
 
 /* 認証済みパスワード */
 let eventPassword = "";
@@ -24,76 +33,83 @@ window.onload = () => {
 
 };
 
-
 /* =========================
    共通パスワード認証
+   ・名簿は取得しない
+   ・参加者数だけ取得
+   ・連打防止
 ========================= */
+
+let isLoggingIn = false;
 
 async function loginEvent() {
 
-    const password =
-        document.getElementById(
-            "eventPassword"
-        ).value;
+    if (isLoggingIn) return;
+
+    const passwordInput =
+        document.getElementById("eventPassword");
 
     const errorText =
-        document.getElementById(
-            "loginError"
-        );
+        document.getElementById("loginError");
 
-errorText.textContent = "";
+    const loginButton =
+        document.querySelector("#loginScreen button");
 
-if (!password) {
-    errorText.textContent = "パスワードを入力してね";
-    return;
-}
+    const password = passwordInput.value;
 
-/* 入場ボタンを押した直後に表示 */
-errorText.textContent = "開運の扉を開いています…";
+    errorText.textContent = "";
 
-/* 画面に描画する時間を確保 */
-await new Promise(resolve => setTimeout(resolve, 50));
+    if (!password) {
+        errorText.textContent =
+            "パスワードを入力してね";
+        return;
+    }
 
+    isLoggingIn = true;
+    loginButton.disabled = true;
 
-	
+    errorText.textContent =
+        "開運の扉を開いています…";
+
+    await new Promise(resolve => setTimeout(resolve, 50));
+
     try {
 
-        const response = await fetch("https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
-            {
-                method: "POST",
+        const response = await fetch(GAS_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "login",
+                password: password
+            })
+        });
 
-                body: JSON.stringify({
-                    action: "members",
-                    password: password
-                })
-            }
-        );
+        if (!response.ok) {
+            throw new Error("通信に失敗しました");
+        }
 
         const data = await response.json();
 
         if (data.error) {
-
-            errorText.textContent =
-                data.error;
-
+            errorText.textContent = data.error;
             return;
         }
 
-        if (!Array.isArray(data)) {
-
+        if (
+            data.success !== true ||
+            !Number.isInteger(data.memberCount) ||
+            data.memberCount <= 0
+        ) {
             errorText.textContent =
-                "データ取得に失敗しました";
-
+                "参加者データを取得できませんでした";
             return;
         }
 
-        memberList = data;
-
+        /* 認証成功 */
         eventPassword = password;
+        memberCount = data.memberCount;
 
-        document.getElementById(
-            "loginScreen"
-        ).style.display = "none";
+        document.getElementById("loginScreen")
+            .style.display = "none";
 
     } catch (error) {
 
@@ -102,97 +118,139 @@ await new Promise(resolve => setTimeout(resolve, 50));
         errorText.textContent =
             "通信エラーが発生しました";
 
+    } finally {
+
+        isLoggingIn = false;
+        loginButton.disabled = false;
+
     }
-
 }
+/* =========================
+   GAS側で名前検索
 
+   ・2文字以上で検索
+   ・300ms待機
+   ・最大10件表示
+   ・古い検索結果を無視
+========================= */
 
-
-/*検索機能*/
-function filterMembers(){
+function filterMembers() {
 
     const keyword =
-        document.getElementById(
-            "searchBox"
-        ).value;
+        document.getElementById("searchBox").value.trim();
 
     const container =
-        document.getElementById(
-            "memberList"
-        );
+        document.getElementById("memberList");
 
-    container.innerHTML = "";
+    clearTimeout(searchTimer);
 
-    if(keyword.length === 0){
+    const requestId = ++searchRequestId;
+
+    container.replaceChildren();
+
+    if (keyword.length < 2) {
         return;
     }
 
-    memberList
-        .filter(name =>
-            name.includes(keyword)
-        )
-        .forEach(name => {
+    container.textContent = "検索しています…";
 
-            const btn =
-                document.createElement(
-                    "button"
-                );
+    searchTimer = setTimeout(async () => {
 
-            btn.className =
-                "member-btn";
+        try {
 
-            btn.textContent =
-                name;
+            const response = await fetch(GAS_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "search",
+                    password: eventPassword,
+                    keyword: keyword
+                })
+            });
 
-            btn.onclick = () => {
+            if (!response.ok) {
+                throw new Error("検索通信に失敗しました");
+            }
 
-                selectedName = name;
+            const data = await response.json();
 
-                document.getElementById(
-                    "selectCard"
-                ).style.display =
-                "none";
+            /* 古い検索結果なら無視 */
+            if (requestId !== searchRequestId) return;
 
-                document.getElementById(
-                    "confirmCard"
-                ).style.display =
-                "flex";
+            if (data.error) {
+                container.textContent = data.error;
+                return;
+            }
 
-                const confirmName =
-   				 	document.getElementById("confirmName");
+            if (!Array.isArray(data)) {
+                throw new Error("検索結果が不正です");
+            }
 
-				const suffix = document.createElement("span");
-					suffix.className = "name-suffix";
-					suffix.textContent = "さん";
+            container.replaceChildren();
 
-					confirmName.replaceChildren(
-    				document.createTextNode(name),
-    					suffix
-				);
-                
-		document.getElementById(
-    			"titleLogo"
-		).style.display =
-			"none";
+            if (data.length === 0) {
+                container.textContent =
+                    "該当するお名前がありません";
+                return;
+            }
 
-		document.getElementById(
-    			"brushLine"
-   		 ).style.display =
-    			"none";
+            data.forEach(name => {
 
-                document.getElementById(
-    			"subTitle"
-		).style.display =
-		"none";
-         
-               
-            };
+                const btn = document.createElement("button");
 
-            container.appendChild(btn);
+                btn.className = "member-btn";
+                btn.textContent = name;
 
-        });
+                btn.onclick = () => {
 
+                    selectedName = name;
+
+                    document.getElementById("selectCard")
+                        .style.display = "none";
+
+                    document.getElementById("confirmCard")
+                        .style.display = "flex";
+
+                    const confirmName =
+                        document.getElementById("confirmName");
+
+                    const suffix =
+                        document.createElement("span");
+
+                    suffix.className = "name-suffix";
+                    suffix.textContent = "さん";
+
+                    confirmName.replaceChildren(
+                        document.createTextNode(name),
+                        suffix
+                    );
+
+                    document.getElementById("titleLogo")
+                        .style.display = "none";
+
+                    document.getElementById("brushLine")
+                        .style.display = "none";
+
+                    document.getElementById("subTitle")
+                        .style.display = "none";
+                };
+
+                container.appendChild(btn);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (requestId === searchRequestId) {
+                container.textContent =
+                    "検索に失敗しました。もう一度入力してね";
+            }
+        }
+
+    }, 300);
 }
+
 /* =========================
    抽選処理
 
@@ -268,7 +326,7 @@ const name = selectedName;
     let result = null;
     let stopped = false;
 
-    const maxSeat = Math.max(1, memberList.length);
+    const maxSeat = Math.max(1, memberCount);
 
     const timer = setInterval(() => {
 
