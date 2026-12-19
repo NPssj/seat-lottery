@@ -1025,5 +1025,9 @@ button {
         display: initial;
 
     }
-
+#confirmCard button {
+    width: 180px !important;
+    height: 65px !important;
+    background: blue !important;
+}
 }
