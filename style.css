@@ -895,8 +895,11 @@ button {
 ==================================== */
 
 /* スマホ・抽選確認画面の名前 */
-　　#confirmCard h2 {
+　#confirmCard h2 {
     font-size: clamp(40px, 14vw, 120px);
+
+  }
+   
    
 　　#confirmCard .confirm-message {
 
@@ -968,7 +971,7 @@ button {
 
     #seatNumber {
 
-        font-size: clamp(80px, 258vw, 300px);
+        font-size: clamp(80px, 35vw, 200px);
 
     }
 
