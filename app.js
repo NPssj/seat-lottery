@@ -193,158 +193,176 @@ function filterMembers(){
         });
 
 }
-
-/* 抽選 */
-
-async function drawSeat(){
-
-    const name = selectedName;
-
-
-    document.getElementById(
-    "confirmCard"
-).style.display = "none";
-
-　　/* 結果画面表示 */
-    document.getElementById(
-        "resultCard"
-    ).style.display = "block";
-
-    document.getElementById(
-        "seatResult"
-    ).style.display = "none";
-
-    const userName =
-    document.getElementById("userName");
-
-const suffix = document.createElement("span");
-suffix.className = "name-suffix";
-suffix.textContent = "さん";
-
-userName.replaceChildren(
-    document.createTextNode(name),
-    suffix
-);
-
-    const animation =
-        document.getElementById(
-            "animation"
-        );
-
-    let count = 0;
-
-    const maxSeat = memberList.length;
-
-	let result = null;
-
 /* =========================
-   GASへ抽選リクエスト
-   認証パスワード付き
+   抽選処理
+
+   ・連打防止
+   ・通信エラー対策
+   ・ルーレット演出
+   ・事前指定番号・色に対応
+   ・抽選済みでも通常演出
 ========================= */
 
-fetch(
-     "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
-    {
-        method: "POST",
+/* 抽選中かどうか */
+let isDrawing = false;
 
-        body: JSON.stringify({
-            action: "draw",
-            password: eventPassword,
-            name: name
-        })
-    }
-)
-.then(r => r.json())
-.then(data => {
+async function drawSeat() {
 
-    if (data.error) {
-
-    alert(data.error);
-
-        document.getElementById(
-            "confirmCard"
-        ).style.display = "flex";
-
-        document.getElementById(
-            "resultCard"
-        ).style.display = "none";
-
-        result = false;
-
+    /* 二重クリック防止 */
+    if (isDrawing) {
         return;
     }
 
-    result = data;
+    if (!selectedName || !eventPassword) {
+        alert("名前を選び直してね");
+        return;
+    }
 
-    document.getElementById(
-        "confirmCard"
-    ).style.display = "none";
+    isDrawing = true;
 
-    document.getElementById(
-        "resultCard"
-    ).style.display = "block";
+    const name = selectedName;
 
-});
-	
-/* ルーレット演出 */
-    const timer =
-        setInterval(()=>{
+    const confirmCard =
+        document.getElementById("confirmCard");
 
-		if(result === false){
+    const resultCard =
+        document.getElementById("resultCard");
 
-    clearInterval(timer);
-    return;
+    const seatResult =
+        document.getElementById("seatResult");
 
-}
+    const animation =
+        document.getElementById("animation");
+
+    const seatNumber =
+        document.getElementById("seatNumber");
+
+    /* 結果画面へ切り替え */
+    confirmCard.style.display = "none";
+    resultCard.style.display = "block";
+    seatResult.style.display = "none";
+
+    animation.style.display = "block";
+    animation.textContent = "？";
+
+    /* 名前表示 */
+    const userName =
+        document.getElementById("userName");
+
+    const suffix =
+        document.createElement("span");
+
+    suffix.className = "name-suffix";
+    suffix.textContent = "さん";
+
+    userName.replaceChildren(
+        document.createTextNode(name),
+        suffix
+    );
+
+    /* ルーレット開始 */
+    let count = 0;
+    let result = null;
+    let stopped = false;
+
+    const maxSeat = Math.max(1, memberList.length);
+
+    const timer = setInterval(() => {
+
+        if (stopped) {
+            clearInterval(timer);
+            return;
+        }
 
         animation.textContent =
-            Math.floor(
-                Math.random()*maxSeat
-            ) + 1;
+            Math.floor(Math.random() * maxSeat) + 1;
 
         count++;
 
-　　　　　
+        /* 40回以上回転して結果が届いたら確定 */
+        if (count > 40 && result) {
 
-　　　　/* 抽選結果確定 */
-　　　　　　if(count > 40 && result){
-
+            stopped = true;
             clearInterval(timer);
 
-            animation.style.display =
-                "none";
+            animation.style.display = "none";
 
-          document.getElementById(
-    			"seatNumber"
-		).textContent =
-    		result.seat;
+            seatNumber.textContent = result.seat;
 
-		const seatNumber =
-    		document.getElementById(
-       			 "seatNumber"
-   			 );
+            const colorMap = {
+                "赤": "#e53935",
+                "青": "#1e88e5",
+                "緑": "#43a047",
+                "黄": "#fdd835",
+                "紫": "#8e24aa"
+            };
 
-		const colorMap = {
-   		 "赤":"#e53935",
-         "青":"#1e88e5",
-         "緑":"#43a047",
-         "黄":"#fdd835",
-         "紫":"#8e24aa"
-};
+            seatNumber.style.color =
+                colorMap[result.color] || "#ffd700";
 
-seatNumber.style.color =
-    colorMap[result.color];
+            seatResult.style.display = "block";
 
-		 
-            document.getElementById(
-                "seatResult"
-            ).style.display =
-                "block";
+            isDrawing = false;
         }
 
-    },80);
+    }, 80);
+
+    /* GASへ抽選リクエスト */
+    try {
+
+        const response = await fetch(
+            "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "draw",
+                    password: eventPassword,
+                    name: name
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("通信に失敗しました");
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            throw new Error(data.error);
+        }
+
+        if (
+            !Number.isInteger(Number(data.seat)) ||
+            !data.color
+        ) {
+            throw new Error("抽選結果が不正です");
+        }
+
+        result = data;
+
+    } catch (error) {
+
+        console.error(error);
+
+        stopped = true;
+        clearInterval(timer);
+
+        animation.style.display = "none";
+
+        alert(
+            error.message ||
+            "通信エラーが発生しました"
+        );
+
+        resultCard.style.display = "none";
+        confirmCard.style.display = "flex";
+
+        isDrawing = false;
+    }
 
 }
+
 
 /* =========================
    確認画面を閉じる
