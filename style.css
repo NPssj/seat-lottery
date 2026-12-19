@@ -466,7 +466,7 @@ button {
    font-size → 名前全体の文字サイズ
 */
 
-#confirmCard h2 {
+#confirmName{
 
     margin: 0;
 
@@ -895,7 +895,7 @@ button {
 ==================================== */
 
 /* スマホ・抽選確認画面の名前 */
-　#confirmCard h2 {
+　#confirmName {
     font-size: clamp(40px, 16vw, 120px);
 
   }
@@ -1024,5 +1024,6 @@ button {
         display: initial;
 
     }
+}
 
 }
