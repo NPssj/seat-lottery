@@ -1,32 +1,107 @@
-
 /* =========================
    設定値・共通変数
 ========================= */
+
 let memberList = [];
 let selectedName = "";
 
-/* 管理者モード */
+/* 認証済みパスワード */
+let eventPassword = "";
 
-window.onload = async () => {
+/* GASのURL */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec";
 
 
-	try {
+/* =========================
+   起動時
+========================= */
 
-    const response =
-        await fetch(
-            "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec"
+window.onload = () => {
+
+    document.getElementById(
+        "loginScreen"
+    ).style.display = "flex";
+
+};
+
+
+/* =========================
+   共通パスワード認証
+========================= */
+
+async function loginEvent() {
+
+    const password =
+        document.getElementById(
+            "eventPassword"
+        ).value;
+
+    const errorText =
+        document.getElementById(
+            "loginError"
         );
 
-    memberList =
-        await response.json();
+    errorText.textContent = "";
 
-} catch(error) {
+    if (!password) {
 
-    console.error(error);
+        errorText.textContent =
+            "パスワードを入力してね";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            GAS_URL,
+            {
+                method: "POST",
+
+                body: JSON.stringify({
+                    action: "members",
+                    password: password
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (data.error) {
+
+            errorText.textContent =
+                data.error;
+
+            return;
+        }
+
+        if (!Array.isArray(data)) {
+
+            errorText.textContent =
+                "データ取得に失敗しました";
+
+            return;
+        }
+
+        memberList = data;
+
+        eventPassword = password;
+
+        document.getElementById(
+            "loginScreen"
+        ).style.display = "none";
+
+    } catch (error) {
+
+        console.error(error);
+
+        errorText.textContent =
+            "通信エラーが発生しました";
+
+    }
 
 }
 
-};
 
 
 /*検索機能*/
@@ -158,23 +233,29 @@ userName.replaceChildren(
 
 	let result = null;
 
+/* =========================
+   GASへ抽選リクエスト
+   認証パスワード付き
+========================= */
+
 fetch(
-    "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
+     "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
     {
-        method:"POST",
-        body:JSON.stringify({
-            name:name
+        method: "POST",
+
+        body: JSON.stringify({
+            action: "draw",
+            password: eventPassword,
+            name: name
         })
     }
 )
 .then(r => r.json())
 .then(data => {
 
-    if(data.error){
+    if (data.error) {
 
-        alert(
-            `${name}さんは抽選済みです\n${data.seat}番席`
-        );
+    alert(data.error);
 
         document.getElementById(
             "confirmCard"
