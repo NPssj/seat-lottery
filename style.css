@@ -700,7 +700,7 @@ button {
 
 #seatNumber {
 
-    font-size: clamp(80px, 8vw, 300px);
+    font-size: clamp(80px, 8vw, 400px);
 
     font-weight: 900;
 
@@ -795,7 +795,7 @@ button {
 
         left: 47%;
 
-        width: 95vw;
+        width: 96vw;
 
         height: auto;
 
@@ -816,7 +816,7 @@ button {
 
         left: 50%;
 
-        width: 95vw;
+        width: 90vw;
 
         height: auto;
 
@@ -879,7 +879,7 @@ button {
 
     #searchBox {
 
-        font-size: clamp(14px, 4.5vw, 24px);
+        font-size: clamp(14px, 4.5vw, 28px);
 
     }
 
@@ -969,7 +969,7 @@ button {
 
     #seatResult p {
 
-        font-size: clamp(24px, 6vw, 32px);
+        font-size: clamp(24px, 6vw, 35px);
 
     }
 
@@ -982,7 +982,7 @@ button {
 
     #seatNumber {
 
-        font-size: clamp(80px, 20vw, 200px);
+        font-size: clamp(80px, 20vw, 250px);
 
     }
 
