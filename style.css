@@ -891,11 +891,16 @@ button {
        「○○さん」
        「こちらのお名前で」
        「よろしいですか？」
-    ===================================== */
+ 
+==================================== */
 
-    #confirmCard .confirm-message {
+/* スマホ・抽選確認画面の名前 */
+　　#confirmCard h2 {
+    font-size: clamp(40px, 13vw, 100px);
+   
+　　#confirmCard .confirm-message {
 
-        margin: 15px 0;
+        margin: 10px 0;
 
         font-size: clamp(20px, 3vw, 65px);
 
