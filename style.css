@@ -465,7 +465,6 @@ button {
 
    font-size → 名前全体の文字サイズ
 */
-
 #confirmName{
 
     margin: 0;
@@ -585,7 +584,6 @@ button {
 
    top → 結果画面全体の上下位置
 */
-
 #resultCard {
 
     position: fixed;
@@ -617,7 +615,6 @@ button {
 
    font-size → 名前の文字サイズ
 */
-
 #userName {
 
     margin: 0;
@@ -645,7 +642,6 @@ button {
 
    font-size → 数字の大きさ
 */
-
 .rolling {
 
     font-size: clamp(60px, 6vw, 100px);
@@ -670,7 +666,6 @@ button {
 
    ※PC・スマホ共通
 */
-
 #seatResult p {
 
     font-size: clamp(26px, 3vw, 55px);
@@ -697,7 +692,6 @@ button {
 
    ※文字色はJSで変更する
 */
-
 #seatNumber {
 
     font-size: clamp(80px, 8vw, 400px);
@@ -725,7 +719,6 @@ button {
    max-width → 最大横幅
    margin    → 中央配置と上下間隔
 */
-
 #seatResult button {
 
     display: block;
@@ -765,8 +758,7 @@ button {
 
        backgroundphone.png を表示
     ===================================== */
-
-    body {
+body {
 
         background-image: url("backgroundphone.png");
 
@@ -788,8 +780,7 @@ button {
        left  → 左右位置
        width → タイトルの大きさ
     ===================================== */
-
-    #titleLogo {
+#titleLogo {
 
         top: 27%;
 
@@ -809,8 +800,7 @@ button {
        scaleX → 横方向の拡大倍率
        clip-path → 上下の表示範囲をカット
     ===================================== */
-
-    #brushLine {
+#brushLine {
 
         top: 36%;
 
@@ -839,8 +829,7 @@ button {
        top → 上下位置
        font-size → 文字サイズ
     ===================================== */
-
-    #subTitle {
+#subTitle {
 
         top: 45%;
 
@@ -859,8 +848,7 @@ button {
        top   → 検索欄全体の上下位置
        width → 横幅
     ===================================== */
-
-    #selectCard {
+#selectCard {
 
         top: 52%;
 
@@ -876,8 +864,7 @@ button {
 
        font-size → 入力文字の大きさ
     ===================================== */
-
-    #searchBox {
+#searchBox {
 
         font-size: clamp(14px, 4.5vw, 28px);
 
@@ -895,13 +882,12 @@ button {
 ==================================== */
 
 /* スマホ・抽選確認画面の名前 */
-　#confirmName {
+#confirmName {
     font-size: clamp(40px, 16vw, 120px);
 
   }
    
-   
-　　#confirmCard .confirm-message {
+#confirmCard .confirm-message {
 
         margin: 10px 0;
 
@@ -913,8 +899,7 @@ button {
 
 
     /* 確認メッセージをスマホだけ2行表示 */
-
-    #confirmCard .confirm-message span {
+#confirmCard .confirm-message span {
 
         display: block;
 
@@ -930,8 +915,7 @@ button {
    /* =====================================
    スマホ・ルーレット数字
 ===================================== */
-
-   .rolling {
+.rolling {
 
        font-size: clamp(100px, 25vw, 160px);
 
@@ -955,8 +939,7 @@ button {
        「あなたのお席は」
        「番です！🎊」
     ===================================== */
-
-    #seatResult p {
+#seatResult p {
 
         font-size: clamp(24px, 6vw, 35px);
 
@@ -968,8 +951,7 @@ button {
 
        font-size → 座席番号の大きさ
     ===================================== */
-
-    #seatNumber {
+#seatNumber {
 
         font-size: clamp(80px, 35vw, 200px);
 
@@ -986,9 +968,8 @@ button {
    width  → 横幅
    height → 高さ
  ===================================== */
-
-   #confirmCard button,
-   #seatResult button {
+#confirmCard button,
+#seatResult button {
 
        display: block;
 
@@ -1024,6 +1005,5 @@ button {
         display: initial;
 
     }
-}
 
 }
