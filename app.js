@@ -50,7 +50,10 @@ async function loginEvent() {
 
         return;
     }
+/* 認証中の演出 */
+errorText.textContent = "ただいま確認中… 少し待ってね！";
 
+	
     try {
 
         const response = await fetch("https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
