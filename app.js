@@ -58,7 +58,7 @@ await new Promise(resolve => setTimeout(resolve, 50));
 	
     try {
 
-        const response = await fetch("GAS_URL",
+        const response = await fetch("https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
             {
                 method: "POST",
 
@@ -314,7 +314,7 @@ const name = selectedName;
     try {
 
         const response = await fetch(
-            "GAS_URL",
+            "https://script.google.com/macros/s/AKfycbyZX_Xxz0KwLL_hVVC3eO54lgs_KV5dS7xq8qMBL-Qaa51pdnWPij4zgHXI0-mBOx0p-Q/exec",
             {
                 method: "POST",
                 body: JSON.stringify({
