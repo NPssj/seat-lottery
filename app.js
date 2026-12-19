@@ -29,7 +29,6 @@ window.onload = async () => {
 };
 
 
-
 /*検索機能*/
 function filterMembers(){
 
@@ -201,7 +200,8 @@ fetch(
     ).style.display = "block";
 
 });
-　　/* ルーレット演出 */
+	
+/* ルーレット演出 */
     const timer =
         setInterval(()=>{
 
