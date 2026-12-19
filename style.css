@@ -994,6 +994,7 @@ button {
 
        width: 50%;
 
+       width: 200px !important;
        max-width: 200px;
 
        height: 65px;
@@ -1002,7 +1003,7 @@ button {
 
        padding: 10px;
 
-       margin: 12px auto 0;
+       margin: 10px auto;
 
        box-sizing: border-box;
 
@@ -1025,9 +1026,5 @@ button {
         display: initial;
 
     }
-#confirmCard button {
-    width: 180px !important;
-    height: 65px !important;
-    background: blue !important;
-}
+
 }
