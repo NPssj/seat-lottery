@@ -41,17 +41,19 @@ async function loginEvent() {
             "loginError"
         );
 
-    errorText.textContent = "";
+errorText.textContent = "";
 
-    if (!password) {
+if (!password) {
+    errorText.textContent = "パスワードを入力してね";
+    return;
+}
 
-        errorText.textContent =
-            "パスワードを入力してね";
+/* 入場ボタンを押した直後に表示 */
+errorText.textContent = "開運の扉を開いています…";
 
-        return;
-    }
-/* 認証中の演出 */
-errorText.textContent = "ただいま確認中… 少し待ってね！";
+/* 画面に描画する時間を確保 */
+await new Promise(resolve => setTimeout(resolve, 50));
+
 
 	
     try {
