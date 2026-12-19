@@ -896,7 +896,7 @@ button {
 
 /* スマホ・抽選確認画面の名前 */
 　#confirmCard h2 {
-    font-size: clamp(40px, 14vw, 120px);
+    font-size: clamp(40px, 16vw, 120px);
 
   }
    
@@ -975,37 +975,42 @@ button {
 
     }
 
-　　　/* =====================================
-       スマホ・ボタンサイズ統一
+　　/* =====================================
+      スマホ・ボタンサイズ統一
 
-       対象：
-       ・抽選する！
-       ・戻る
-       ・次の人へ
-    ===================================== */
+      対象：
+      ・抽選する！
+      ・戻る
+      ・次の人へ
+
+   width  → 横幅
+   height → 高さ
+ ===================================== */
 
    #confirmCard button,
    #seatResult button {
 
-    display: block;
+       display: block;
 
-    width: min(300px, 80%);
+       width: 50%;
 
-    height: 65px;
+       max-width: 200px;
 
-    min-height: 65px;
+       height: 65px;
 
-    padding: 12px;
+       min-height: 65px;
 
-    margin: 12px auto 0;
+       padding: 10px;
 
-    box-sizing: border-box;
+       margin: 12px auto 0;
 
-    font-size: clamp(20px, 5vw, 28px);
+       box-sizing: border-box;
 
-    font-weight: bold;
+       font-size: clamp(18px, 5vw, 26px);
 
-}
+       font-weight: bold;
+
+   }
 
 
 
