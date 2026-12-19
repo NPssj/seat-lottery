@@ -881,11 +881,26 @@ body {
  
 ==================================== */
 
-/* スマホ・抽選確認画面の名前 */
+/* スマホ・確認画面の名前 */
 #confirmName {
-    font-size: clamp(40px, 10vw, 100px);
 
-  }
+    font-size: clamp(32px, 10vw, 75px);
+
+    font-weight: 900;
+
+    max-width: 100%;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    margin: 0 auto;
+
+}
    
 #confirmCard .confirm-message {
 
